@@ -54,6 +54,8 @@ Other payment modules, like PayPal Express, collect payment offsite. They take t
 
 These payment methods are available in the most recent version of the [Square WebPay module](/user/payment/square/), which is available from [the Square WebPay developer](/user/payment/square_commercial_module/). 
 
+The Square documentation has [additional notes on Apple Pay](/user/payment/square/#apple-pay).  Checkout page [screenshots of Apple Pay and Google Pay](/user/payment/square_commercial_module/) are also available.
+
 ## Manual Credit Card Processing 
 
 In recent versions of Zen Cart, great care has been taken to handle payment details securely.  This means that older methods of capturing credit cards, such as the `cc` and `Ceon Manual Card` modules, are no longer recommended.  [Read more about why you shouldn't process credit cards manually](/user/payment/why_not_manual).

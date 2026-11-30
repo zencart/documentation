@@ -1,5 +1,5 @@
 ---
-title: Cloudflare Transition 
+title: Cloudflare Transition
 description: Steps to move your Zen Cart to Cloudflare 
 category: security
 weight: 10
@@ -30,7 +30,7 @@ Throughout this guide:
 4. Switch nameservers
 5. SSL/TLS settings
 6. Zen Cart changes
-7. Get the visitor's real IP into Zen Cart (don't skip this)
+7. Get the visitor's real IP into Zen Cart 
 8. Speed and caching settings that are safe for a store
 9. Lock down the origin server
 10. Security baseline
@@ -204,7 +204,7 @@ This compares against the visitor's IP. Until section 7 is done, Zen Cart sees a
 
 ---
 
-## 7. Get the visitor's real IP into Zen Cart (don't skip this)
+## 7. Get the visitor's real IP into Zen Cart 
 
 Behind Cloudflare, every request reaches your server from a Cloudflare IP. Zen Cart uses the visitor IP in lots of places:
 
@@ -221,45 +221,54 @@ In these versions, `zen_get_ip_address()` (in `includes/functions/functions_traf
 
 Cloudflare **adds** the visitor's IP to the end of any `X-Forwarded-For` header the visitor sent, and keeps whatever they sent at the front. So anyone can send `X-Forwarded-For: 1.2.3.4` and Zen Cart records `1.2.3.4` as their address on orders, in fraud checks, and in logs.
 
-Fixing this takes two steps:
+Fixing this will depend on whether you have a sysadmin and root: 
 
-1. **Restore the real IP at the server level** (section 7.2).
-2. **Stop Zen Cart from trusting forwarded headers** (section 7.3), or on newer versions, configure `TRUSTED_PROXIES` (section 7.4).
+1. If so, restore the real IP at the server level and stop Zen Cart from trusting forwarded headers (section 7.2)
+2. If not, check that the request came from a Cloudflare range before it trusts `CF-Connecting-IP` (section 7.3)
+
+Note: Zen Cart versions 2.3.x and 3.x.x have a `TRUSTED_PROXIES` block in 
+`configure.php`.  For these versions, check section 7.4 before doing 7.2/7.3.
 
 ### 7.2 Server level: restore REMOTE_ADDR
 
 Do whichever matches your server. All three check that the request really came from Cloudflare before trusting the header.
 
+**Cloudflare IP ranges.** Every server and PHP example in this section needs Cloudflare's IP ranges. As of the last review they are:
+
+```text
+173.245.48.0/20
+103.21.244.0/22
+103.22.200.0/22
+103.31.4.0/22
+141.101.64.0/18
+108.162.192.0/18
+190.93.240.0/20
+188.114.96.0/20
+197.234.240.0/22
+198.41.128.0/17
+162.158.0.0/15
+104.16.0.0/13
+104.24.0.0/14
+172.64.0.0/13
+131.0.72.0/22
+2400:cb00::/32
+2606:4700::/32
+2803:f800::/32
+2405:b500::/32
+2405:8100::/32
+2a06:98c0::/29
+2c0f:f248::/32
+```
+
+> Check that list against https://www.cloudflare.com/ips/ before you paste it, and again every few months. The examples below show only the first range; add **all** of them.
+
 **Apache with mod_remoteip** (WHM → EasyApache 4 → enable `mod_remoteip`, then add to a global include such as *Apache Configuration → Include Editor → Pre VirtualHost Include*):
 
 ```apache
 RemoteIPHeader CF-Connecting-IP
-# Current list: https://www.cloudflare.com/ips/
 RemoteIPTrustedProxy 173.245.48.0/20
-RemoteIPTrustedProxy 103.21.244.0/22
-RemoteIPTrustedProxy 103.22.200.0/22
-RemoteIPTrustedProxy 103.31.4.0/22
-RemoteIPTrustedProxy 141.101.64.0/18
-RemoteIPTrustedProxy 108.162.192.0/18
-RemoteIPTrustedProxy 190.93.240.0/20
-RemoteIPTrustedProxy 188.114.96.0/20
-RemoteIPTrustedProxy 197.234.240.0/22
-RemoteIPTrustedProxy 198.41.128.0/17
-RemoteIPTrustedProxy 162.158.0.0/15
-RemoteIPTrustedProxy 104.16.0.0/13
-RemoteIPTrustedProxy 104.24.0.0/14
-RemoteIPTrustedProxy 172.64.0.0/13
-RemoteIPTrustedProxy 131.0.72.0/22
-RemoteIPTrustedProxy 2400:cb00::/32
-RemoteIPTrustedProxy 2606:4700::/32
-RemoteIPTrustedProxy 2803:f800::/32
-RemoteIPTrustedProxy 2405:b500::/32
-RemoteIPTrustedProxy 2405:8100::/32
-RemoteIPTrustedProxy 2a06:98c0::/29
-RemoteIPTrustedProxy 2c0f:f248::/32
+# ...one RemoteIPTrustedProxy line per Cloudflare range...
 ```
-
-> Check that list against https://www.cloudflare.com/ips/ before you paste it, and again every few months.
 
 Also change the access log format to use `%a` instead of `%h` so your logs show real visitor IPs.
 
@@ -273,9 +282,7 @@ set_real_ip_from 173.245.48.0/20;
 # ...one set_real_ip_from line per Cloudflare range...
 ```
 
-**Shared hosting where you can't change the server:** ask your host to enable Cloudflare real-IP restoration. Most will. If they won't, use the PHP alternative at the end of 7.3.
-
-### 7.3 Zen Cart 1.5.8 – 2.2.x: stop trusting forwarded headers
+**Shared hosting where you don't have root:** ask your host to enable Cloudflare real-IP restoration. Most will. If they won't, use the PHP alternative at the end of 7.3.
 
 Once REMOTE_ADDR is correct, remove the headers visitors can fake so Zen Cart falls through to REMOTE_ADDR. Zen Cart loads `extra_configures` files before it works out the IP, in both the storefront and the admin.
 
@@ -296,7 +303,10 @@ unset($cfHeader);
 
 Copy the same file to **`ADMIN_DIR/includes/extra_configures/cloudflare_real_ip.php`**.
 
-**PHP-only alternative (no server access).** Use this **instead of** the file above. It checks that the request came from a Cloudflare range before it trusts `CF-Connecting-IP`:
+### 7.3 PHP-only alternative (no root access)
+Use this **instead of** the file above. It checks that the request came from a Cloudflare range before it trusts `CF-Connecting-IP`:
+
+Create **`includes/extra_configures/cloudflare_real_ip.php`**:
 
 ```php
 <?php
@@ -327,11 +337,8 @@ if (!function_exists('cf_ip_in_cidr')) {
 }
 
 $cfRanges = [
-    '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
-    '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
-    '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
-    '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
-    '2a06:98c0::/29', '2c0f:f248::/32',
+    '173.245.48.0/20',
+    // ...one quoted entry per Cloudflare range from section 7.2...
 ];
 
 $cfPeer = $_SERVER['REMOTE_ADDR'] ?? '';
@@ -352,22 +359,21 @@ if ($cfFromCloudflare && filter_var($_SERVER['HTTP_CF_CONNECTING_IP'] ?? '', FIL
 unset($cfRanges, $cfPeer, $cfFromCloudflare, $cfRange, $cfHeader);
 ```
 
+Copy the same file to **`ADMIN_DIR/includes/extra_configures/cloudflare_real_ip.php`**.
+
 The PHP version only fixes Zen Cart. Your server logs and firewall will still see Cloudflare IPs.
 
 ### 7.4 Zen Cart builds with `TRUSTED_PROXIES`
 
-Newer Zen Cart code (the 2.3.0 line and 3.0.0) adds a `TRUSTED_PROXIES` setting to `configure.php` and reads forwarded headers only when the connection really comes from a listed proxy, working from the right-hand (trusted) end of the header. To check whether yours has it, search `includes/dist-configure.php` for `TRUSTED_PROXIES`.
+Newer Zen Cart versions (2.3.x and 3.x.x) adds a `TRUSTED_PROXIES` setting to `configure.php` and reads forwarded headers only when the connection really comes from a listed proxy, working from the right-hand (trusted) end of the header. To check whether yours has it, search `includes/dist-configure.php` for `TRUSTED_PROXIES`.
 
-- **If the server restores REMOTE_ADDR (7.2):** leave `TRUSTED_PROXIES` empty. Zen Cart already sees the real IP. **Don't** add the 7.3 file.
-- **If it doesn't:** list the Cloudflare ranges in **both** configure.php files:
+- **If the server restores REMOTE_ADDR (7.2):** leave `TRUSTED_PROXIES` empty. Zen Cart already sees the real IP. **Don't** add the `cloudflare_real_ip.php`.
+- **If it doesn't:** list the Cloudflare ranges in **both** `configure.php` files:
 
 ```php
 define('TRUSTED_PROXIES', [
-    '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
-    '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
-    '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
-    '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
-    '2a06:98c0::/29', '2c0f:f248::/32',
+    '173.245.48.0/20',
+    // ...one quoted entry per Cloudflare range from section 7.2...
 ]);
 ```
 
@@ -461,6 +467,8 @@ Pick at least one of these:
 
 ### Option A: Authenticated Origin Pulls (any plan, good for VPS/dedicated)
 
+**Note: Requires Root (or WHM)**
+
 Cloudflare presents a client certificate on every connection, and your server refuses connections without it.
 
 1. SSL/TLS → Origin Server → **Authenticated Origin Pulls: On** (zone-level).
@@ -485,11 +493,15 @@ Allow ports 80/443 **only** from Cloudflare's ranges plus your own IP. Keep SSH 
 
 ### Option C: Cloudflare Tunnel
 
+**Note: Requires Root (or WHM)**
+
 Run `cloudflared` on the server and close inbound 80/443 entirely. It's the strongest option but needs root and changes how the site is routed. Best suited to a VPS dedicated to the store.
 
-### Shared hosting
+### Option D: Shared hosting options 
 
 You usually can't do A–C yourself. Ask your host whether they support Authenticated Origin Pulls or Cloudflare-only access. At minimum, do section 7 so a direct hit can't fake an IP.
+
+As an alternative: Cloudflare recommends using .htaccess protection, as stated in https://kb.hosting.com/docs/using-cloudflare-to-defend-against-ddos-attacks#whitelisting-ip-addresses.
 
 ---
 
@@ -705,7 +717,7 @@ Real shoppers never load 30 pages in 10 seconds (images and CSS are separate pat
 
 ### 13.2 Layers that aren't Cloudflare
 
-Rate limiting slows card testers but won't stop a patient one on its own. Add these:
+Rate limiting slows card testers but won't stop a patient one. Add these:
 
 - **Gateway fraud tools:** Authorize.Net Advanced Fraud Detection Suite (velocity and hourly filters), Square risk settings, Stripe Radar. They only work well once section 7 is done, since they need the real shopper IP.
 - **Turnstile** (free CAPTCHA replacement) on login, create account, contact, and checkout, through a Zen Cart plugin or template edit.
@@ -767,7 +779,7 @@ This is safe **only because Access is in place**. A WAF Skip doesn't bypass Acce
 
 ### 14.2 IP allow list (simpler)
 
-Rules 1 and 2 in section 12. Update the `zc_admin_ips` list when your IP changes.
+Rules 1 and 2 in section 12. Update the `zc_admin_ips` list when your IP changes.  This might not be a good choice if you travel a lot or access your admin panel from your phone frequently. 
 
 ### 14.3 Long-running admin jobs
 
@@ -886,6 +898,9 @@ Then open **Admin → Customers/Reports → Who's Online**. You should see **you
 - [ ] Contact Us sends
 - [ ] Google Search Console → URL Inspection → live test passes (Googlebot isn't blocked)
 - [ ] Google Merchant Center / marketplace feeds still fetch
+
+### 16.1 Verify Email
+If you are using `smtpauth` as your `EMAIL_TRANSPORT` setting, with the `EMAIL_SMTPAUTH_MAIL_SERVER` set to your domain (and not a subdomain), you may not be able to get email to work and may need to switch to an external SMTP server for your email.  Try sending email to yourself from Admin > Customers > Customers > Email.  If it doesn't work, on Cloudflare, go to DNS > Records and Update MX records to be DNS only (not proxied).
 
 ---
 
