@@ -15,7 +15,7 @@ you're exporting the entire database content into one great big file that can be
 
 ## How are databases connected to Zen Cart?
 
-When installing Zen Cart, you tell Zen Cart which database to store its data in. Those details are stored in the configure.php files (usually by zc_install when you're installing the site for the first time).  
+When installing Zen Cart, you tell Zen Cart which database to store its data in. Those details are stored in the configure.php files (usually by `zc_install` when you're installing the site for the first time).  
 
 ## How many databases does Zen Cart use?
 

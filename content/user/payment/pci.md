@@ -28,9 +28,13 @@ As a general rule, the less handling of credit cards your site does, the better.
 
 A PCI Compliance Scan is a probe of your website that looks for potential issues that could create security vulnerabilities.  If your payment processor wants you to do a PCI Scan, they will tell you the specifics they want, and typically refer you to one or two specific services.  
 
-Be cautious about unsolicited email from PCI Scan providers telling you your site is not secure and that you need their services.  Again, let the requirements of your payment processor guide you.
+**Be cautious** about unsolicited email from PCI Scan providers telling you your site is not secure and that you need their services.  Call your payment processor and ask them if they are associated with the vendor who emailed you.  Let the requirements of your payment processor guide you.
 
 Even the selected service providers of payment processors are not perfect, and their scans may turn up a [false positive](https://en.wikipedia.org/wiki/False_positives_and_false_negatives) - something that appears to be a problem but is not.  You will need to work with your hoster and your developer to resolve such misunderstandings when they occur. 
+
+## Are there PCI compliant hosters for Zen Cart? 
+
+Both of our certified hosters, [AEIIA](https://www.aeiia.com/) and [MyZenCartHost](https://myzencarthost.com/), are willing to help their clients pass security scans.  
 
 ## What are my responsibilities?  
 
