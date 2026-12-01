@@ -26,6 +26,8 @@ REMOVE THE FOLLOWING FOLDERS (and all the files inside them), TO MINIMIZE SECURI
  - /install.txt (this file can be removed, too)  
 ```
 
+**Note:** Do not simply rename the folders, actually delete them. 
+
 It is safe to keep these files on your own computer, since they can be used as references/documentation, or used to aid in troubleshooting as diagnostic tools, or for upgrading/installing again in the future. But those folders/files should *not* be on a live webserver.
 
 Optional: Additionally, *IF* you have no intentions of supporting downloadable products or music-media products, you can *also* remove these folders:

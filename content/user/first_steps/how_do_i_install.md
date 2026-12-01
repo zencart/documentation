@@ -318,7 +318,7 @@ It would also be a good idea to download a copy of these files to your computer 
 If you have any errors or problems, most of these can be corrected by minor adjustments to these two files.  
 
 c) Remove the **zc_install directory**  
-Next, you will want to delete the `/catalog/zc_install` directory  
+Next, you will want to delete the `/catalog/zc_install` directory.  Don't simply rename it, remove it from disk.
 
 ---
 ## H. Next Steps

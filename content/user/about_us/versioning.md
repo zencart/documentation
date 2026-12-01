@@ -35,7 +35,7 @@ Some or all of these criteria may be the reason for incrementing the First digit
 - Large-overhauls to existing features, or a significant number of files require attention in order to upgrade
 - Addition of major new features/infrastructures
 - DB Schema updates included, if needed
-- Running zc_install is required, whether to inspect dependencies or to do db-updates
+- Running `zc_install` is required, whether to inspect dependencies or to do db-updates
 - Upgrade steps might be deemed "complicated", and the merging of changes may sometimes be tedious in some places
 - Major changes/impact to templates
 - Major impacts to site-specific customizations
@@ -50,7 +50,7 @@ Some or all of these criteria may be the reason for incrementing the First digit
 - Upgrade steps should not be deemed "super-complicated"
 - Templates don't require significant restructuring (rearranging of sections of logic), so while there may be many changes they are easy to merge using a text-comparison utility
 - May include DB Schema updates, if needed
-- Upgrades will require running zc_install to check that DB updates for major/minor versions have been applied-to-date (whether schema updates were included or not)
+- Upgrades will require running `zc_install` to check that DB updates for major/minor versions have been applied-to-date (whether schema updates were included or not)
 - Plugins/Addons should not require major work to upgrade, but authors should review and test and assert compatibility.
 - Might include addition of New modules, if a Major version isn't needed for other reasons
 - Language files may include additions, but any splitting of constants into smaller segments should be minimal
