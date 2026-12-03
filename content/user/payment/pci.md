@@ -71,7 +71,22 @@ Approved scanning vendors aren't perfect either. Their scans can report a [false
 
 ## Are there PCI compliant hosters for Zen Cart? 
 
+No hoster can make your store PCI compliant by itself. Compliance is shared. The hoster is responsible for the server and the network. You are responsible for your Zen Cart software, your payment modules and how you run your store.
+
 Both of our certified hosters, [AEIIA](https://www.aeiia.com/) and [MyZenCartHost](https://myzencarthost.com/), are willing to help their clients pass security scans.  
+
+A hoster who knows Zen Cart can help with the scan findings that are outside your control:
+
+- keeping PHP, the web server and the database at [supported versions](/user/security/software_versions/)
+- turning off old TLS versions and weak ciphers
+- setting the [HTTP headers for PCI compliance](/user/security/security_recommendations/#14-http-headers-for-pci-compliance)
+- telling a real finding from a false positive
+
+If you host somewhere else, ask the hoster these questions before your first scan:
+
+- Will they work with you on scan findings, including changes to the server configuration?
+- Do they keep PHP at supported versions, and can you choose the PHP version for your account?
+- On shared hosting, is your account isolated from the other accounts on the server?
 
 ## What are my responsibilities?  
 
