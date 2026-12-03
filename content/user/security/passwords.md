@@ -17,7 +17,7 @@ Admin Passwords must meet the following requirements:
 
 ### Disabling Admin Password checks 
 
-Disabling this check makes your site makes your site NON-COMPLIANT with PA-DSS rules. Disabling should only be used by developers who are working on sites that are not available over the public Internet.
+These password rules help you meet the PCI DSS requirements for admin access. Turning off `PADSS_PWD_EXPIRY_ENFORCED` weakens your store's security and may put you out of PCI DSS compliance. Only developers working on sites that can't be reached from the public Internet should turn it off. (The `PADSS` name comes from the retired PA-DSS standard. See [PCI Compliance Statement](/user/security/pci_compliance/).)
 
 The setting `PADSS_PWD_EXPIRY_ENFORCED` is on the screen [Admin > Configuration > My Store](/user/admin_pages/configuration/configuration_mystore). 
 

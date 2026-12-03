@@ -10,7 +10,7 @@ Zen Cart 2.1.0 introduces multi-factor authentication (sometimes called MFA or 2
 To be clear: It is only used for accessing the **admin area**. 
 Customers shopping on your storefront are not affected by it.
 
-MFA is a common requirement for PCI / PA-DSS compliance, especially if your admin area controls access to payment methods and customer subscriptions.
+PCI DSS v4 requires MFA for administrative access, and your admin area controls payment settings, orders and customer data. See [PCI](/user/payment/pci/).
 
 ## Turning on MFA for the site
 Multifactor authentication may be enabled on the [Admin > Configuration > My Store](/user/admin_pages/configuration/configuration_mystore/) page. 
