@@ -83,6 +83,19 @@ Apache SpamAssassin is a tool that can run on your server and identify unsolicit
 ## Access Blocker 
 If you wish to block IP addresses independently from your store's Admin (whether you also use Cloudflare or not) you might consider installing the [Access Blocker plugin](https://www.zen-cart.com/downloads.php?do=file&id=2237)
 
+## Bot Triage
+[Bot Triage](https://www.zen-cart.com/plugins/bot-triage) is a free plugin for Zen Cart 1.5.8 through 3.0.0 that stops fake-cart and flood bots. It checks each storefront request before Zen Cart starts a session, so a refused bot never fills your sessions table, never reaches the cart and never sees a page.
+
+- **Rate limits:** an IP address that asks for more than 20 pages in 10 seconds, or more than 60 in a minute, is refused for 30 minutes. Calls to `ajax.php` have their own, higher limits.
+- **Search engines:** Google, Bing, Apple and DuckDuckGo get through only from the address ranges they publish, never by their browser name alone.
+- **Whitelist and block list:** the admin page also prints the block list as `.htaccess` lines.
+- **Signups:** new accounts from hosting, datacenter and VPN networks are refused, signups per address are capped each day, and a Suspect Accounts list lets you export and remove fake accounts.
+- **Countries and networks:** you can block countries, or networks by AS number, for signups only or for the whole store. Both lists start empty, so nothing is blocked unless you add it.
+
+Behind Cloudflare, set the plugin's **Proxy in Front of This Store** to cloudflare so it sees each visitor's real IP address. With the free [Cloudflare Turnstile plugin](https://www.zen-cart.com/plugins/cloudflare-turnstile) installed, a visitor who crosses a limit gets a human check instead of a refusal. Bot Triage also works alongside the AbuseIPDB plugin.
+
+Bot Triage installs in Watch mode, which records what it would refuse without refusing anything. Check its Activity tab for a few days before switching to Enforce.
+
 ## Related 
 
 - [Abuse and Spam](/user/running/spam/)
