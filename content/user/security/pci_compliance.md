@@ -1,39 +1,33 @@
 ---
 title: PCI Compliance Statement 
-description: Myths and realities about PCI and PABP Standards 
+description: What Zen Cart does, and doesn't do, toward your PCI DSS compliance
 category: security
 weight: 10
 ---
 
-## PCI DSS Compliance Questions Answered
+This page covers the Zen Cart software itself. For an overview of PCI DSS, which version is current, and which Self-Assessment Questionnaire (SAQ) may apply to you, see [PCI](/user/payment/pci/).
 
-### Common myths about PCI Compliance
+## Zen Cart is not "PCI certified" 
 
-Please see the following page for a better understanding of what PCI Compliance is NOT:  [https://www.pcisecuritystandards.org/pdfs/pciscc_ten_common_myths.pdf](https://www.pcisecuritystandards.org/pdfs/pciscc_ten_common_myths.pdf)  
+No shopping cart software can make your store PCI compliant. PCI DSS compliance applies to *you, the merchant*: your hosting, your configuration, your plugins, your staff, and your business processes. Software can make compliance easier or harder. It cannot give it to you.
 
-### Answers to the most commonly-asked questions pertaining to Payment Card Industry Data Security Standard compliance
+Zen Cart was the first open source e-commerce application to be validated (often called "certified") under the PCI Payment Application Data Security Standard (PA-DSS), with version 1.5.4. Later versions are built on that codebase and keep its security features, but no later version was validated.
 
-<i>DISCLAIMER: The following answers pertain to a webstore built with default Zen Cart code without any customizations, using only built-in features/modules/capabilities, in the default configuration.  
-Any customizations you do to your store render these statements incomplete and require that you answer these questions yourself.  </i>
+The PCI Security Standards Council retired PA-DSS on October 28, 2022, and replaced it with the Secure Software Standard. All PA-DSS validations have expired. They are now listed only as "Acceptable Only for Pre-Existing Deployments" on the PCI SSC [Validated Payment Applications](https://www.pcisecuritystandards.org/assessors_and_solutions/payment_applications) page. So no current version of Zen Cart, and no shopping cart, can claim PA-DSS validation for a new store today. Be suspicious of anyone who claims a cart is "PCI certified".
 
-*  Question 6.2 Is the software and application development process based on an industry best practice and is information security included throughout the software development life cycle (SDLC) process?
-    Yes  
+## How Zen Cart supports compliance 
 
-*   Question 6.5 Were the guidelines commonly accepted by the security community (such as Open Web Application Security Project group ([www.owasp.org](http://www.owasp.org/))) taken into account in the development of Web applications?
-    Yes  
+<i>DISCLAIMER: The statements below apply to a store built from unmodified Zen Cart code, using only built-in features and modules in their default configuration. Any customization, template change or plugin makes these statements incomplete, and you will need to answer these questions for your own store.</i>
 
-*   Question 6.6 When authenticating over the Internet, is the application designed to prevent malicious users from trying to determine existing user accounts?
-    Yes  
+- **Secure development.** Zen Cart is developed with industry security practices in mind, including the [OWASP](https://owasp.org/) guidance for web applications. Security issues are fixed in new releases and in [security patches](/user/security/security_patches/).
+- **SQL injection and input handling.** Database queries use server-side sanitization and parameter binding. Validation is done on the server, not just in the browser.
+- **Account enumeration.** The password reset page shows the same message whether or not an account exists for the email address entered.
+- **Cookies.** Zen Cart does not store cardholder data in cookies.
+- **Admin access.** Zen Cart provides [strong password rules](/user/admin_pages/configuration/all/#padss_strong_password_rules_enforced), password expiry, lockout after failed logins, individual admin accounts with [admin profiles](/user/admin_pages/admins/admin_profiles/), and [multi-factor authentication](/user/security/multifactor/). Leave these turned on.
+- **No stored card numbers.** The current built-in payment modules do not store card numbers in your database. The old manual card modules did, and [should not be used](/user/payment/why_not_manual/).
 
-*   Question 6.7 Is sensitive cardholder data stored in cookies secured or encrypted?  
-    Cookies are not used to store Cardholder data.  
+## Payment modules 
 
-*   Question 6.8 Are controls implemented on the server side to prevent SQL injection and other bypassing of client side-input controls?
-    Yes
+The built-in payment modules connect to an external processor. The modern ones keep card numbers off your server, either by redirecting the customer or by using the processor's hosted fields or JavaScript. See [How do I reduce my exposure to PCI DSS risk?](/user/payment/pci/#how-do-i-reduce-my-exposure-to-pci-dss-risk).
 
-## PABP Standards Compliance
-
-A fresh install of Zen Cart contains several built-in payment modules which connect to an external gateway to do live credit card transaction processing. **These built-in gateway modules are designed to be PABP compliant.**  
-
-Any alterations made to these modules by an individual storeowner, or any addon modules built by third-party developers, may or may not be PABP compliant. The onus is on the store merchant to ensure compliance for satisfying PABP requirements for their own merchant account TOS.
-
+Changes you make to these modules, and payment modules from third-party developers, may handle card data differently. You are responsible for checking that whatever you install meets your merchant account's terms.

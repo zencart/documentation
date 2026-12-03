@@ -186,25 +186,25 @@ Path: <b>Configuration > My Store</b><br />
 Description: 2-Factor authentication for Admin users</div>
 
 
-<h2 id="padss_ajax_checkout">PA-DSS Ajax Checkout?</h2>
+<h2 id="padss_ajax_checkout">Ajax Checkout Confirmation?</h2>
 
 <div class='indent'>Key: <b>PADSS_AJAX_CHECKOUT</b><br />
 Path: <b>Configuration > My Store</b><br />
-Description: PA-DSS Compliance requires that for some inbuilt payment methods, that we use ajax to draw the checkout confirmation screen. While this will only happen if one of those payment methods is actually present, some people may want the traditional checkout flow <strong>Disabling this makes your site NON-COMPLIANT with PA-DSS rules, thus invalidating any certification.</strong></div>
+Description: For payment methods that collect card data on your site, the checkout confirmation screen is drawn using ajax, so card data is not posted to a separate confirmation page. This only applies when one of those payment methods is enabled. <strong>Disabling this may make your site NON-COMPLIANT with PCI DSS.</strong></div>
 
 
-<h2 id="padss_strong_password_rules_enforced">PA-DSS Strong Password Rules Enforced?</h2>
+<h2 id="padss_strong_password_rules_enforced">Strong Admin Password Rules Enforced?</h2>
 
 <div class='indent'>Key: <b>PADSS_PWD_EXPIRY_ENFORCED</b><br />
 Path: <b>Configuration > My Store</b><br />
-Description: PA-DSS Compliance requires that admin passwords must be changed after 90 days and cannot re-use the last 4 passwords. <strong>Disabling this makes your site NON-COMPLIANT with PA-DSS rules, thus invalidating any certification.</strong></div>
+Description: Admin passwords must be changed every 90 days and cannot re-use any of the last 4 passwords. These rules help meet the PCI DSS requirements for administrative access. <strong>Disabling this may make your site NON-COMPLIANT with PCI DSS.</strong></div>
 
 
-<h2 id="padss_admin_session_timeout_enforced">PA-DSS Admin Session Timeout Enforced?</h2>
+<h2 id="padss_admin_session_timeout_enforced">Admin Session Timeout Enforced?</h2>
 
 <div class='indent'>Key: <b>PADSS_ADMIN_SESSION_TIMEOUT_ENFORCED</b><br />
 Path: <b>Configuration > My Store</b><br />
-Description: PA-DSS Compliance requires that any Admin login sessions expire after 15 minutes of inactivity. <strong>Disabling this makes your site NON-COMPLIANT with PA-DSS rules, thus invalidating any certification.</strong></div>
+Description: Admin login sessions expire after 15 minutes of inactivity. PCI DSS requires administrative sessions to time out after no more than 15 minutes idle. <strong>Disabling this may make your site NON-COMPLIANT with PCI DSS.</strong></div>
 
 
 <h2 id="admin_session_time_out_in_seconds">Admin Session Time Out in Seconds</h2>

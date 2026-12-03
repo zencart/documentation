@@ -8,6 +8,10 @@ weight: 20
 ## Avoid modifying core files 
 Whereever possible, try to use the [Observer/Notifier](/dev/architecture/notifiers/) system, rather than changing core files.  
 
+## Exclude undeployable files
+If you have something like (for example) a `test` directory that is not intended for deployment, use the `export-ignore` statement in your `.gitattributes` file so it's not part of your submission. 
+
+
 ## Security
 
 It is wise to ensure that ALL your PHP plugin files include a line near the top which checks whether `IS_ADMIN_FLAG` is defined. This way if you have a file that's accessed via unauthorized methods then it will just abort. For example:

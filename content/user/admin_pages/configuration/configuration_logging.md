@@ -8,6 +8,6 @@ weight: 90
 
 <div class='indent'>Key: <b>STORE_DB_TRANSACTIONS</b><br />
 Path: <b>Configuration > Logging</b><br />
-Description: Record the database queries to files in the system /logs/ folder. USE WITH CAUTION. This can seriously degrade your site performance and blow out your disk space storage quotas.<br><strong>Enabling this makes your site NON-COMPLIANT with PCI DSS rules, thus invalidating any certification.</strong></div>
+Description: Record the database queries to files in the system /logs/ folder. USE WITH CAUTION. This can seriously degrade your site performance and blow out your disk space storage quotas.<br><strong>Enabling this may make your site NON-COMPLIANT with PCI DSS, because the logs can contain customer data.</strong></div>
 
 
