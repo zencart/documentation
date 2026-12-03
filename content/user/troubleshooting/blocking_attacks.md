@@ -84,7 +84,7 @@ Apache SpamAssassin is a tool that can run on your server and identify unsolicit
 If you wish to block IP addresses independently from your store's Admin (whether you also use Cloudflare or not) you might consider installing the [Access Blocker plugin](https://www.zen-cart.com/downloads.php?do=file&id=2237)
 
 ## Bot Triage
-[Bot Triage](https://github.com/dbltoe/Bot_Triage/releases/latest) is a free plugin for Zen Cart 1.5.8 through 3.0.0 that stops fake-cart and flood bots. It checks each storefront request before Zen Cart starts a session, so a refused bot never fills your sessions table, never reaches the cart and never sees a page.
+[Bot Triage](https://www.zen-cart.com/plugins/bot-triage) is a free plugin for Zen Cart 1.5.8 through 3.0.0 that stops fake-cart and flood bots. It checks each storefront request before Zen Cart starts a session, so a refused bot never fills your sessions table, never reaches the cart and never sees a page.
 
 - **Rate limits:** an IP address that asks for more than 20 pages in 10 seconds, or more than 60 in a minute, is refused for 30 minutes. Calls to `ajax.php` have their own, higher limits.
 - **Search engines:** Google, Bing, Apple and DuckDuckGo get through only from the address ranges they publish, never by their browser name alone.
