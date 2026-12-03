@@ -43,7 +43,7 @@ There is also a school of thought that these tools (that are sometimes called ov
 
 ## Getting a Widget for Your Site
 
-If you'd like to get a widget like this for your website, you may purchase one from a [Zen Cart Certified hosting partner](https://ada4zencart.com/index.php?main_page=index&referrer=C4ADA_11659651175). 
+If you'd like to get a widget like this for your website, you may purchase one from a Zen Cart Certified hosting partner. 
 
 ## Conclusion
 
