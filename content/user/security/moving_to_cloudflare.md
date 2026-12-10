@@ -233,7 +233,7 @@ Note: Zen Cart versions 2.3.x and 3.x.x have a `TRUSTED_PROXIES` block in
 
 Do whichever matches your server. All three check that the request really came from Cloudflare before trusting the header.
 
-**Cloudflare IP ranges.** Every server and PHP example in this section needs Cloudflare's IP ranges. As of the last review they are:
+**Cloudflare IP address ranges.** Every server and PHP example in this section needs Cloudflare's IP address ranges. As of the last review they are:
 
 ```text
 173.245.48.0/20
@@ -267,6 +267,8 @@ Do whichever matches your server. All three check that the request really came f
 ```apache
 RemoteIPHeader CF-Connecting-IP
 RemoteIPTrustedProxy 173.245.48.0/20
+RemoteIPTrustedProxy 103.21.244.0/22
+RemoteIPTrustedProxy 103.22.200.0/22
 # ...one RemoteIPTrustedProxy line per Cloudflare range...
 ```
 
@@ -279,6 +281,8 @@ Also change the access log format to use `%a` instead of `%h` so your logs show 
 ```nginx
 real_ip_header CF-Connecting-IP;
 set_real_ip_from 173.245.48.0/20;
+set_real_ip_from 103.21.244.0/22;
+set_real_ip_from 103.22.200.0/22;
 # ...one set_real_ip_from line per Cloudflare range...
 ```
 
@@ -373,6 +377,8 @@ Newer Zen Cart versions (2.3.x and 3.x.x) adds a `TRUSTED_PROXIES` setting to `c
 ```php
 define('TRUSTED_PROXIES', [
     '173.245.48.0/20',
+    '103.21.244.0/22',
+    '103.22.200.0/22',
     // ...one quoted entry per Cloudflare range from section 7.2...
 ]);
 ```

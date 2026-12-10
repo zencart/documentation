@@ -13,7 +13,7 @@ This is not the [standard upgrade procedure](/user/upgrading/detailed_upgrading/
 
 Doing a database only upgrade might be appropriate in situations like this:
 
-- you are coming from Zen Cart 1.5.4 or older version, and you don't have time or budget for a proper upgrade.  
+- you are coming from an older version of Zen Cart, and you don't have time or budget for a proper upgrade.  
 - your hoster just [updated PHP to a version which is not compatible with your older Zen Cart software](/user/first_steps/server_requirements/#php-version), and your cart no longer works.
 - you have minimal customizations and your current template is not mobile compatible, and you just want to get current.
 
