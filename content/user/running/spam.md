@@ -19,3 +19,5 @@ There are also things you can do at the server level:
 
 
 If *email sent from your site* is being treated as spam, please see the article [How do I prevent my email from being treated like spam?](/user/email/spam/)
+
+Zen Cart 2.2 and higher contain a feature called [Customer Account Activation](/user/orders/customer_approval/#customer-account-activation), which allow you to lock customer accounts until the email address is verified by clicking a link which is sent to that email. 
