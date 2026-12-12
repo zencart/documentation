@@ -13,20 +13,20 @@ Here are some options.
 
 ### Freeware
 
-*   [Sublime Text](https://www.sublimetext.com) (Windows, Mac, Linux)
 *   [VS Code](https://code.visualstudio.com) (Windows, Mac, Linux)
+*   [Zed](https://zed.dev) (Windows, Mac, Linux)
 *   [Notepad++](https://notepad-plus-plus.org) (Windows)
+*   [Sublime Text](https://www.sublimetext.com) (Windows, Mac, Linux)
 
 ### Commercial
 
 *   [Sublime Text](https://www.sublimetext.com) (Windows, Mac, Linux) 
 *   [PhpStorm](https://www.jetbrains.com/phpstorm/) (Windows, Mac, Linux) **Full-featured IDE**
-*   [UltraEdit](https://www.ultraedit.com/) (Windows)
+*   [UltraEdit](https://www.ultraedit.com/) (Windows, Mac, Linux)
 
 ## Hash Validation Tools
 
-*   [HashTab](http://implbits.com/products/hashtab/) - Windows tool for validating MD5/SHA1 hashes of downloaded files
-*   [Microsoft checksum tool](https://support.microsoft.com/kb/889768)
+*   [HashTab](https://implbits.com/products/hashtab/) - Page has a list of free ways to check hash/checksums on each operating system.
 *   [Get-FileHash checksum tool](https://docs.microsoft.com/en-ca/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.1)
 *   **Terminal (Command-Line):** `shasum -a 256 FILENAME`
 
@@ -50,23 +50,27 @@ Text search tools are useful for finding the locations of strings you want to ch
 
 *   [GlorifyApp](https://start.glorifyapp.com)
 *   [VistaCreate](https://create.vista.com/) 
-*   [Stencil](https://getstencil.com/)
 *   [Canva](https://canva.com)
 
 ## File Comparison Utility
 
 File comparison tools allow you to compare older versions of Zen Cart with newer versions, 
 or compare a vanilla copy of a file with a copy from a modification or plugin. 
+[See a chart of file-compare tools on Wikipedia](https://en.wikipedia.org/wiki/Comparison_of_file_comparison_tools)
 
 ### Freeware
 
 *   [WinMerge](https://winmerge.org/) (Windows) ** Offers 3-way comparisons! **
 *   [Kdiff3](http://kdiff3.sourceforge.net/) (Unix, Windows, Mac)
-
+*   [Meld](https://meldmerge.org/) (Windows, with Linux and Mac options)
+*   [DeltaWalker](https://www.deltawalker.com/) (Windows, Mac, Linux)
+  
 ### Commercial
 
 *   [Araxis Merge](http://www.araxis.com/merge-overview.html) (Windows, Mac) ** Offers 3-way comparisons **
 *   [Beyond Compare](http://www.scootersoftware.com/features.php) (Windows and Mac and Linux) ** Offers 3-way comparisons! **
+*   [UltraCompare (comes with UltraEdit](https://www.ultraedit.com/) (Windows, Mac, Linux)
+*   [DeltaWalker](https://www.deltawalker.com/) (Windows, Mac, Linux) ** paid version offers 3-way comparisons! **
 
 ## FTP Tools
 
