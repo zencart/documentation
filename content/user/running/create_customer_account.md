@@ -9,7 +9,7 @@ There are several ways to create an account.  The simplest is to go to the store
 
 If you wish to create accounts from your admin, several options are available: 
 
-- [Add Customers from Admin by balihr](https://github.com/zenexpert/add-customers)
+- [Add Customers from Admin by balihr](https://www.zen-cart.com/plugins/add-customers-from-admin-v4)
 - [Add Customers from Admin by dbltoe](https://www.zen-cart.com/downloads.php?do=file&id=2445)
 - [Add Customers from Admin for 1.5.x by lat9](https://www.zen-cart.com/downloads.php?do=file&id=1477)
 
