@@ -27,7 +27,13 @@ Contributed Addons which are hosted in the Zen Cart Plugins Library must comply 
 
 * Documentation: See "Documentation Requirements" below.
 
-* Support: A support thread in the appropriate Addons/Contributions area of the Zen Cart support forum should be opened following activation of a submitted contribution, where free support for that addon will delivered by the author and the community at large. Support for the addon should take place on the Zen Cart forum.
+* Support: Free support for each plugin is provided by its author and the community at large in a support thread in the appropriate Addons/Contributions area of the Zen Cart support forum. Support for the plugin should take place on the Zen Cart forum.
+
+    * You're welcome to open the support thread before the plugin's first submission. It works nicely as a "coming soon" announcement that describes what the plugin is designed to do, and it gives you a thread link to add to the plugin's manifest before you submit.
+
+    * If you didn't open a thread ahead of time, please open one as soon as the submission has been activated.
+
+    * For a first-time submission, you won't know the plugin's Plugins Library link yet, because it isn't created until the submission is released. Please don't post any other download links in the support thread in the meantime. Submission testing sometimes turns up a flaw that nobody noticed earlier, and waiting for the Library link makes sure everyone starts with the tested version. Once the plugin is released, add its Library link to the thread.
 
 ### Plugin Contents: 
 
