@@ -75,3 +75,5 @@ A product with priced attributes shows one price on the product page, such as "S
 - **Templates:** it works with responsive_classic, template_default and the [Bootstrap template](/user/template/bootstrap/) as installed. For other templates, two settings tell it where the price and the Add to Cart button are.
 
 Attribute Pricing Manager is an encapsulated plugin, so it installs from **Modules > Plugin Manager** and changes no core or template files. Its settings are under **Configuration > Attribute Pricing Manager**. The total is calculated in the customer's browser from figures the store prepares with Zen Cart's own pricing functions, so choosing an option doesn't send a request back to the server. It needs JavaScript; without it, the product page looks the way Zen Cart built it.
+
+The older Dynamic Price Updater plugin, which also updated the product page price as options were chosen, is no longer supported.
