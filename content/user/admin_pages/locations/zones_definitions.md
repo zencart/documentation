@@ -23,3 +23,4 @@ If your state has separate tax rates for different cities or counties (like Cali
 
 Some Shipping Modules (such as the [Zones Shipping Module](/user/shipping/zones/)) also allow you to define zones within the module itself, independent of the zone definitions you make. This means you can specify different shipping rates, for example, for countries in the same zone definition.
 
+Here are some examples of [common Zone Definitions](/user/locations/zone_definitions/) like "lower 48 US States" and "Rest of the World, ex US."
