@@ -41,7 +41,7 @@ Here are the required steps:
 <hr>
 
 **Note:** The procedures described in the remainder of this document
-are direct changes to your database which are best performed in phpMyAdmin, not the "Install SQL Patches" tool.   Be sure to manually add your database prefix to the table name if you have a [prefix](/user/miscellaneous/configure/#db_prefix).
+are direct changes to your database which are best performed in phpMyAdmin, **not** the "Install SQL Patches" tool.   Be sure to manually add your database prefix to each table name in the query if you have a [prefix](/user/miscellaneous/configure/#db_prefix).
 
 ### To create a Zone for the US Continental 48 States & DC
 
@@ -209,4 +209,20 @@ FROM countries
 WHERE countries_iso_code_3 NOT IN ('GBR');  
 ```
 
+### To create a Zone Definition of the world excluding EU countries that disallow DDU shipping
+Note: This is assuming a prefix of "zen" as an example.
 
+```
+INSERT INTO zen_geo_zones (geo_zone_name, geo_zone_description, date_added)
+VALUES ('USPS_Select', 'All countries except listed EU countries', NOW());
+
+INSERT INTO zen_zones_to_geo_zones (zone_country_id, zone_id, geo_zone_id, date_added)
+SELECT c.countries_id, 0, gz.geo_zone_id, NOW()
+FROM zen_countries c
+JOIN zen_geo_zones gz ON gz.geo_zone_name = 'USPS_Select'
+WHERE c.countries_iso_code_3 NOT IN (
+  'AUT','BEL','DNK','EST','FIN',
+  'FRA','FXX','AND','GUF','GLP','MTQ','MYT','REU',
+  'DEU','ITA','LUX','MLT','MCO','NLD','PRT','SVK','ESP','SWE'
+);
+```
