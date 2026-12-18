@@ -134,6 +134,7 @@ The Zen Cart code and plugins come in `.zip` format, so you need a way to handle
 ### Freeware
 
 *   [XAMPP](https://www.apachefriends.org/) (Windows, Mac, Linux)
+*   [Lerd](https://lerd.sh/) (Windows, Mac, Linux)
 *   [MAMP](https://www.mamp.info/) (Windows, Mac)
 *   [Valet](https://laravel.com/docs/master/valet) (Mac)
 
