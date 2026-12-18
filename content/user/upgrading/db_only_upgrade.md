@@ -76,6 +76,16 @@ Follow the instructions to [update your database to UTF8MB4](/user/upgrading/con
 ### Customization
 - Customize only the critical language files. See [Basic 158+ Language Customizations](/user/languages/basic_158_language_customizations/).
 
+### robots.txt
+`robots.txt` is not part of the Zen Cart fileset. Replacing your files does not create or update it, and if your old store's files were in your webroot, replacing them may remove the one you had.
+
+- Download the `robots.txt` from your live site's webroot, if there is one, and keep it.
+- Build a new one from the `robots_example.txt` that came with the new version, carrying over only what still applies from the old one (usually just the `Sitemap:` line). See [robots.txt](/user/search/robots_txt/).
+- A `robots.txt` inside your `test` folder does nothing; crawlers only read the one in the webroot. Use password protection to keep the test site private.
+- When the new store goes live, upload the new `robots.txt` to your **webroot** and confirm that `https://www.YOURSITE.com/robots.txt` shows it.
+
+Because a database-only upgrade usually means a very old store, expect the old file to be badly out of date. Old files often name the admin folder (never do this), block images, or have no rules for the cart, sorting and filtering URLs or for AI crawlers.
+
 ### Testing 
 - Create a test order, take it all the way through to checkout success, then view the order in your test admin.  Make sure everything is working as expected.
 
