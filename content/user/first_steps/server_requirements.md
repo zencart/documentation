@@ -26,11 +26,11 @@ The following list shows the PHP versions compatible with each version of Zen Ca
 
 Please note that the  lower versions of PHP in a supported range are only intended to allow you to get through the upgrade process more easily.  The goal should be to use the highest version of PHP supported by your version, since it will have the most current fixes and security patches.
 
-*   <font color="#ff0000">**Zen Cart v3.0.x** (IN DEVELOPMENT) is being designed for PHP 8.3 through PHP 8.6</font><br>
-*   <font color="#ff0000">**Zen Cart v2.3.x** (IN DEVELOPMENT) is designed for PHP 8.2 through PHP 8.6</font><br>
-*   <font color="#ff0000">**Zen Cart v2.2.x** (final version: 2.2.2) is designed for PHP 8.2 through PHP 8.5</font><br>
-*   <font color="#ff0000">**Zen Cart v2.1.x** (final version: 2.1.0) is designed for PHP 8.0 through PHP 8.3</font> (v2.1.0 WILL trigger some deprecation messages on PHP 8.4)<br>
-*   <font color="#ff0000">**Zen Cart v2.0.x** (final version 2.0.1) is designed for PHP 8.0 through PHP 8.3</font> (v2.0.x and older WILL trigger errors on PHP 8.4)<br>
+*   <font class="text-attention">**Zen Cart v3.0.x** (IN DEVELOPMENT) is being designed for PHP 8.3 through PHP 8.6</font><br>
+*   <font class="text-attention">**Zen Cart v2.3.x** (IN DEVELOPMENT) is designed for PHP 8.2 through PHP 8.6</font><br>
+*   <font class="text-attention">**Zen Cart v2.2.x** (final version: 2.2.2) is designed for PHP 8.2 through PHP 8.5</font><br>
+*   <font class="text-attention">**Zen Cart v2.1.x** (final version: 2.1.0) is designed for PHP 8.0 through PHP 8.3</font> (v2.1.0 WILL trigger some deprecation messages on PHP 8.4)<br>
+*   <font class="text-attention">**Zen Cart v2.0.x** (final version 2.0.1) is designed for PHP 8.0 through PHP 8.3</font> (v2.0.x and older WILL trigger errors on PHP 8.4)<br>
 *   **Zen Cart v1.5.8** (final version: 1.5.8a) is designed for PHP 7.3 through PHP 8.3 (with PHP 8.1 recommended, and PHP 8.2 or less required for `zc_install`)<br>
 *   **Zen Cart v1.5.7** (final version: 1.5.7d) is designed for PHP 5.6 through PHP 8.0 (with PHP 7.4 recommended)<br>
 (If you are using PHP 8.0 with v1.5.7, be sure to [suppress logging duplicate-language definitions](/user/troubleshooting/constant_already_defined/)). 
@@ -47,7 +47,7 @@ Please note that the  lower versions of PHP in a supported range are only intend
 
 PHP compatibility requirements of Plugins may vary. Consult each plugin's documentation and support discussion-thread for details.  
 
-<font color="#ff0000"> **Using the latest version of Zen Cart is always recommended for maximum compatibility.** </font>
+<font class="text-attention"> **Using the latest version of Zen Cart is always recommended for maximum compatibility.** </font>
 
 ### Which PHP version should I use?
 
@@ -57,7 +57,7 @@ When a range of PHP versions is provided, the intention is to allow people to pr
 
 FYI: Consult [PHP's Version Support Policy](https://www.php.net/supported-versions.php) to understand whether your PHP version is still supported. Remember: old versions are not PCI compliant, and are not deemed "secure" if they are out of the maintenance period.
 
-<font color="#ff0000">**NOTE:** PHP 7.x IS OFFICIALLY OBSOLETE. You should be moving to the latest version of PHP (and a matching Zen Cart version) as soon as possible!</font>  
+<font class="text-attention">**NOTE:** PHP 7.x IS OFFICIALLY OBSOLETE. You should be moving to the latest version of PHP (and a matching Zen Cart version) as soon as possible!</font>
 
 ### PHP Extensions/Modules used by Zen Cart
 
@@ -118,7 +118,7 @@ The following list shows the MySQL versions compatible with each version of Zen 
 
 Plugin compatibility may vary.  
 
-<font color="#ff0000"> **Using the latest version of Zen Cart is always recommended for maximum compatibility.** </font>
+<font class="text-attention"> **Using the latest version of Zen Cart is always recommended for maximum compatibility.** </font>
 
 FYI: [MySQL's Version Support Policy](https://en.wikipedia.org/wiki/MySQL#Release_history)
 

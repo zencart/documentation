@@ -1,4 +1,4 @@
-{{ if or .Site.Params.gcs_engine_id .Site.Params.algolia_docsearch }}
+{{ if or .Site.Params.gcs_engine_id .Site.Params.algolia_docsearch_enabled }}
 <div id="docsearch"></div>
 {{ else if .Site.Params.offlineSearch }}
 <div id="search-nav-container">

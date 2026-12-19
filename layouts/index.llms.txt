@@ -1,0 +1,19 @@
+# {{ .Site.Title }}
+
+> Documentation for Zen Cart storeowners and developers, including release notes.
+
+- [Home page]({{ .Site.Home.Permalink }})
+{{ range slice "/user" "/dev" "/release" }}
+{{- with site.GetPage . }}
+
+## {{ .Title }}
+{{ $url := .Permalink -}}
+{{ with .OutputFormats.Get "markdown" }}{{ $url = .Permalink }}{{ end }}
+- [{{ .Title }}]({{ $url }}){{ with .Description }}: {{ . | strings.TrimSpace }}{{ end }}
+{{- range .Sections.ByTitle }}
+{{ $url := .Permalink -}}
+{{ with .OutputFormats.Get "markdown" }}{{ $url = .Permalink }}{{ end }}
+- [{{ .Title }}]({{ $url }}){{ with .Description }}: {{ . | strings.TrimSpace }}{{ end }}
+{{- end }}
+{{ end -}}
+{{ end }}

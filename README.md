@@ -2,59 +2,45 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/4d957b89-ea0c-46dc-93a2-2204d5a1a2b9/deploy-status)](https://app.netlify.com/sites/zencartdocs/deploys)
 
-Merged PRs to the Content area of this repo automatically deploy to https://docs.zen-cart.com
-
+Merged content changes are deployed automatically to [docs.zen-cart.com](https://docs.zen-cart.com/).
 
 ## Contributing
 
-Interesting in contributing to these docs? Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
+See [CONTRIBUTING](CONTRIBUTING.md) for content structure and contribution guidance. Developer and Storeowner documentation live in `content/dev` and `content/user` respectively.
 
+## Local development
 
-## Content
+The site uses [Docsy 0.18.1](https://www.docsy.dev/docs/) as a Hugo module. Install Git, Go 1.19 or newer, Node.js 24 with npm, and **Hugo Extended 0.166.0**. The extended edition is required for the site's SCSS. Download a matching Hugo release from [Hugo's releases](https://github.com/gohugoio/hugo/releases/tag/v0.166.0), put `hugo` on your PATH, and check `hugo version` for `extended`. (Newer Homebrew versions of Hugo are not the version used by Netlify.)
 
-Create and update files in the `content/dev` and `content/user` folders, for developer and user documentation respectively.   
+Clone your fork, then install the locked frontend dependencies and start the server:
 
-**Please do not make edits to other folders.**
-
-The files are in Markdown format. Details on file structure and contents are provided in [CONTRIBUTING](CONTRIBUTING.md).
-
-
-## Local Dev Testing
-
-First ensure that Hugo (v0.53 or greater) is installed on your system. On a Mac, use Homebrew:
-
-```
-brew install hugo && brew upgrade hugo
-```
-
-Installing Hugo on Windows takes a few more steps; do a web search for the most current instructions. 
-
-Once you have installed Hugo, fork this repository into your own github account, and then clone this project locally and do a submodule update to get all its dependencies:
-
-```
+```sh
 git clone git@github.com:YOUR-GITHUB-USERNAME/documentation.git zendocs
 cd zendocs
-git submodule update --init --recursive
+npm ci
+npm run hugo -- server
 ```
 
-Now the site can be served locally with Hugo. During development, you can have Hugo spin up a local webserver and watch for changes.
+Open the local URL printed by Hugo. Go downloads the Docsy module automatically; a Git submodule update is not needed. Use the npm script when running Hugo so it can find the project's Dart Sass executable. To reproduce the Netlify production build and check representative outputs:
 
+```sh
+npm run build
+python3 scripts/check-site.py public
 ```
-cd zendocs
-hugo server
-```
 
-The repository is based on the [Docsy](https://www.docsy.dev/docs/) Documentation Template, in case you need a reference for troubleshooting purposes.
+The production command writes to `public/` and uses the canonical `https://docs.zen-cart.com/` base URL, as does Netlify. Review `/llms.txt`, a section such as `/dev/index.md`, and a page such as `/dev/testing/index.md` in the output. HTML pages advertise their Markdown alternatives and the site index in the HTML head. Section indexes link to their children. The home page and standalone legacy release HTML files do not have Markdown alternatives. Markdown can retain HTML from source content, and internal links can point to HTML pages. Docsy describes agent outputs as experimental; review them when upgrading.
 
-### Docker 
+The testing guide's Markdown tab renderers extract the source between `{{% tab header="..." %}}` and `{{% /tab %}}` to preserve version-specific text and code. If that syntax changes, update the renderers and the output checks together. HTML versions use Docsy's tab shortcodes.
 
-A docker-compose.yml is included. Please see documentation for your OS for installing docker & docker-comppose. 
-using `docker-compose up` you can access the server on `localhost:1313`
+When upgrading Docsy, update the Go module, run `hugo mod npm pack`, refresh `package-lock.json` with `npm install`, and commit the generated `packages/hugoautogen` metadata with the lockfile. Keep the Hugo Extended version in `netlify.toml`, `Dockerfile`, and these instructions aligned. Netlify installs the npm dependencies and runs `npm run build`; Algolia continues to crawl the published HTML on its existing schedule.
+
+### Docker
+
+With Docker and the Compose plugin installed, run `docker compose up --build` and visit `http://localhost:1313`. The image includes Hugo Extended, Go, Node, and npm. The repository is mounted into the container for live editing.
 
 ### Security
 
-If you discover any security related issues, please email security@zen-cart.com instead of using the issue tracker.
-
+If you discover any security related issues, please email `security AT zen-cart.com` instead of using the issue tracker.
 
 ## License
 

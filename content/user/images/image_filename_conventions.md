@@ -43,7 +43,7 @@ For the medium image (used as the main image on the product_info page) I upload 
 
 *   `/images/medium/dvd/a_bugs_life_MED.gif`
 
-**NOTE:** There is <font color="#ff0000">ONLY ONE Medium Image</font> used per Product on the Product Info page: (pages named product_info, product_music_info etc.) The naming is related directly to the original image.  
+**NOTE:** There is <font class="text-attention">ONLY ONE Medium Image</font> used per Product on the Product Info page: (pages named product_info, product_music_info etc.) The naming is related directly to the original image.
 
 Now you do not need to use subdirectories for loading your images.  
 

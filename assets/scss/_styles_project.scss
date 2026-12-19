@@ -10,6 +10,59 @@ pre > code {
  white-space: pre-wrap !important; 
 }
 
+/* Match the production background for inline code in light mode. */
+:root:not([data-bs-theme="dark"]) .td-content {
+  p code,
+  li > code,
+  table code {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* Give inline code and emphasis enough contrast in dark mode. */
+[data-bs-theme="dark"] {
+  .td-content {
+    p code,
+    li > code,
+    table code {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .text-attention {
+      color: #ff8a8a;
+    }
+  }
+
+  .td-sidebar-nav .td-sidebar-link.tree-root {
+    color: var(--bs-body-color);
+  }
+}
+
+.text-attention {
+  color: #a52a2a;
+}
+
+/* The release logo has dark lettering and a transparent background. */
+.release-welcome img {
+  background-color: #fff;
+  max-width: 100%;
+  height: auto;
+}
+
+.dev-section .td-navbar {
+  background: #b4661d;
+}
+
+.release-legacy .back-to-top,
+.release-legacy .appInfo {
+  text-align: center;
+}
+
+.release-legacy .appInfo {
+  color: var(--bs-secondary-color);
+  font-size: smaller;
+}
+
 .indent {
   margin-left: 20px;
   margin-bottom: 20px; 
@@ -131,6 +184,17 @@ nav.foldable-nav .without-child {
   }
   .td-sidebar {
     padding-top: 0.5rem;
+    margin-top: 0;
+    background-color: rgba(48, 99, 142, 0.03);
+  }
+  .td-sidebar-nav .td-sidebar-link.tree-root {
+    border-bottom: 0;
+    margin-bottom: 0;
+    color: #222;
+    font-weight: 500;
+  }
+  .td-sidebar-nav .td-sidebar-link.tree-root.active {
+    font-weight: 700;
   }
   .td-main main {
     padding-top: 1.5rem;
@@ -177,6 +241,50 @@ nav.foldable-nav .without-child {
 
 h1.display-1.mt-0.mt-md-5.pb-4 {
   color: #4f4e5b;
+}
+
+/* Restore the home page styling across Docsy and Bootstrap upgrades. */
+.td-home .td-cover-block h1.display-1 {
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+}
+
+.td-home .td-cover-block [class^="cell"] > a {
+  display: block;
+  text-decoration: none;
+}
+
+.td-home .td-cover-block .row > [class^="cell"] {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.td-home .td-cover-block [class^="cell"] .col-lg-4 {
+  width: 100%;
+}
+
+.td-home .td-cover-block [class^="cell"] .h1 {
+  font-size: 2.25rem;
+}
+
+.td-navbar .navbar-brand,
+.td-navbar .navbar-nav .nav-link {
+  color: #fff;
+}
+
+.td-navbar .navbar-nav .nav-link {
+  font-weight: 700;
+}
+
+.td-navbar .navbar-nav .nav-link:hover,
+.td-navbar .navbar-nav .nav-link:focus {
+  color: #0a0a0a;
+}
+
+@media (max-width: 991px) {
+  .td-navbar .td-navbar__search {
+    display: inline-block !important;
+  }
 }
 
 .col-12.col-sm-4.text-center.py-2.order-sm-2 a {

@@ -1,3 +1,13 @@
+$td-enable-google-fonts: true;
+
+// Keep the link and heading defaults used by the published site.
+$link-decoration: none;
+$link-hover-decoration: underline;
+$h1-font-size: 2.25rem;
+$h3-font-size: 1.5rem;
+$h4-font-size: 1.35rem;
+$h5-font-size: 1.15rem;
+
 /*
 Add styles or override variables from the theme here.
 */
@@ -36,18 +46,6 @@ img {
 }
 
 /* Adjust left column and main content sizes to accommodate foldable sidebar sections */
-
-@media (min-width:768px) and (max-width:816px) {
-  .row > main {
-    max-width: 70%!important;
-  }	
-}
-
-@media (min-width:817px) and (max-width:1199px) {
-  .row > main {
-    max-width: 72%!important;
-  }	
-}
 
 @media (min-width:768px) and (max-width:999px) {
   .td-sidebar {

@@ -7,7 +7,7 @@ weight: 100
 layout: docs
 ---
 
-{{< tabpane code=false >}}
+{{< tabpane text=true >}}
 {{% tab header="v3.x (master)" %}}
 The test framework lives in `not_for_release/testFramework`. It is present in the Git repository and is not included in release zip downloads.
 

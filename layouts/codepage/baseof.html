@@ -9,12 +9,15 @@
        max-width: 100% !important;
     }
     main {
-      flex: unset !important; 
       max-width: 100% !important; 
+    }
+    @media (min-width: 768px) {
+      main { flex: 1 1 0 !important; min-width: 0; }
     }
     </style>
   </head>
-  <body class="td-{{ .Kind }}">
+  <body class="td-{{ .Kind }}{{ if eq .Section "dev" }} dev-section{{ end }}">
+    {{ partial "llms-directive.html" . }}
     <header>
       {{ partial "navbar.html" . }}
     </header>
@@ -25,7 +28,7 @@
             {{ partial "sidebar.html" . }}
           </div>
           <!-- no TOC --> 
-          <main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+          <main class="col-12 col-md-9 col-xl-8 ps-md-5" role="main">
             {{ if not .Site.Params.ui.breadcrumb_disable }}{{ partial "breadcrumb.html" . }}{{ end }}
             {{ block "main" . }}{{ end }}
           </main>

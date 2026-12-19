@@ -5,9 +5,7 @@ category: payment
 weight: 10
 ---
 
-<font color="red">
-<h1>ALERT: DEPRECATED</h1>
-</font>
+<h1 class="text-attention">ALERT: DEPRECATED</h1>
 
 **NOTE:** Square has officially retired this method of payment.  Please use the [Square Web Payments](/user/payment/square/) module instead.  
 

@@ -19,7 +19,7 @@ The "500 Internal Server Error" is a VERY generic catch-all error that simply me
 
 The actual cause of the error WILL BE LOGGED in the server.  It will NOT be displayed on the screen, since many times the reason might be security-related, and to display the "actual" cause on-screen would tell a hacker exactly what to do next to get around the security systems.  
 
-<font color="#ff0000">THAT is why the fastest way to find the solution to a "500 Internal Server Error" problem is to look at the logs.</font> 
+<font class="text-attention">THAT is why the fastest way to find the solution to a "500 Internal Server Error" problem is to look at the logs.</font>
 
 ### WHAT ARE THE LOGS? 
 
