@@ -226,7 +226,7 @@ Fixing this will depend on whether you have a sysadmin and root:
 1. If so, restore the real IP at the server level and stop Zen Cart from trusting forwarded headers (section 7.2)
 2. If not, check that the request came from a Cloudflare range before it trusts `CF-Connecting-IP` (section 7.3)
 
-Note: Zen Cart versions 2.3.x and 3.x.x have a `TRUSTED_PROXIES` block in 
+Note: Zen Cart versions 2.2.3, 2.3.x and 3.x.x have a `TRUSTED_PROXIES` block in 
 `configure.php`.  For these versions, check section 7.4 before doing 7.2/7.3.
 
 ### 7.2 Server level: restore REMOTE_ADDR
@@ -369,7 +369,7 @@ The PHP version only fixes Zen Cart. Your server logs and firewall will still se
 
 ### 7.4 Zen Cart builds with `TRUSTED_PROXIES`
 
-Newer Zen Cart versions (2.3.x and 3.x.x) adds a `TRUSTED_PROXIES` setting to `configure.php` and reads forwarded headers only when the connection really comes from a listed proxy, working from the right-hand (trusted) end of the header. To check whether yours has it, search `includes/dist-configure.php` for `TRUSTED_PROXIES`.
+Newer Zen Cart versions (2.2.3+, 2.3.x and 3.x.x) adds a `TRUSTED_PROXIES` setting to `configure.php` and reads forwarded headers only when the connection really comes from a listed proxy, working from the right-hand (trusted) end of the header. To check whether yours has it, search `includes/dist-configure.php` for `TRUSTED_PROXIES`.
 
 - **If the server restores REMOTE_ADDR (7.2):** leave `TRUSTED_PROXIES` empty. Zen Cart already sees the real IP. **Don't** add the `cloudflare_real_ip.php`.
 - **If it doesn't:** list the Cloudflare ranges in **both** `configure.php` files:

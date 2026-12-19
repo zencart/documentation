@@ -313,7 +313,7 @@ To go live, do the following:
 - Re-run any plugin installation/removal scripts just like you did for the temporary testing. (This is why you took notes of any special things needed for each plugin)
 
 - Visit each of the admin pages Modules > Shipping, Modules > Payment, Modules > Order Total to allow your modules to insert any missing keys. 
-
+- Visit Admin > Modules > Plugin Manager to see if any plugins need to be updated.  (In Zen Cart 2.2.3 and above, a message is shown at the top of the screen; for prior versions, click on each enabled plugin.)
 - [Update your PHP version](/user/upgrading/php_version/) if appropriate. 
 
 ### Verify

@@ -7,6 +7,7 @@ weight: 10
 
 > Note: If you want to see What's **Next** for Zen Cart instead, please [click here](/release/whatsnext/).
 
+- December 2026: [Zen Cart 2.2.3 released](FIXME LINK).  Patch updates are provided for 2.0.x and 2.1.x users.  Users of older versions are urged to upgrade as soon as possible.
 - November 2026: [POSM patch for versions 5.0.0-6.1.1](https://www.zen-cart.com/threads/207507#post-1348063)
 - August 2026: Went live with the updated [Zen Cart forum](https://www.zen-cart.com/forums) - see [announcement](https://www.zen-cart.com/threads/207247).
 - July 2026: Preparing for the release of [Zen Cart 2.3.0](/release/whatsnew_2.3.0/).

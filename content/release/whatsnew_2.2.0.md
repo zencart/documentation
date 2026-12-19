@@ -12,7 +12,9 @@ noindex: yes
 About PHP versions
 ==================
 
-Zen Cart v2.2.x is designed for PHP 8.2 to 8.5, with MySQL 5.7.8+ (or MariaDB 10.2.7+) and Apache 2.2/2.4.
+Zen Cart v2.2.2 is designed for PHP 8.2 to 8.5 with MySQL 5.7.8+ (or MariaDB 10.2.7+) and Apache 2.2/2.4.
+
+Zen Cart v2.2.3 adds PHP 8.6 support. 
 
 Upgrade Instructions
 ====================
@@ -79,7 +81,78 @@ If you're doing an upgrade from a pre-1.5.8 Zen Cart version and are worried abo
 For developers with language skills who would like to build a new translation, [developer information on Array based language files](/dev/languages/158_language_files/) is provided.
 
 ## 2.2.3
-The size of 2.2.3 grew to the point where we felt a new minor release was required.  The release will be called 2.3.0.  Please see [What's New in 2.3.0](/release/whatsnew_2.3.0).
+The improvements in v2.2.3 include the following.  The changes which are most notable are bolded.
+
+v2.2.3 is primarily a security and stability release.  All 2.2.x stores are encouraged to upgrade.  Upgrading from 2.2.2 to 2.2.3 is very easy; just have your agent apply the `2.2.3-from-v2.2.2.patch` file. 
+
+Cloudflare users please note: Setting [TRUSTED_PROXIES for Cloudflare](/user/security/moving_to_cloudflare/#74-zen-cart-builds-with-trusted_proxies) is discussed in the Cloudflare documentation.
+
+- **Admin: The Admins, Admin Profiles, Install SQL Patches, Define Pages Editor and Display Logs pages are now restricted to superusers.**  They can no longer be granted to a non-superuser profile, and are hidden from non-superuser menus.  Review your admin profiles after upgrading.
+- Admin: Admin login lockout handling corrected: the lockout limit is returned to 6 attempts, expired lockouts now reset properly, and lockout messages show the actual limit and timer values.
+- Admin: Throttling added to the admin MFA page.
+- Admin: Fixed - Infinite loop on the MFA screen for non-superusers.
+- Admin: The admin dashboard and setup wizard now refuse visitors who are not logged in.
+- Admin: Admin notices are only shown to authorized admin users.
+- Admin: A warning is shown if the `zc_install` folder is still present, including when it has been renamed.
+- Admin: A warning is shown if the store appears to be behind a proxy but `TRUSTED_PROXIES` is not set.
+- Admin: Fixed - Configuration settings were oversanitized when saved.
+- Admin: Coupon minimum/maximum values are clamped to guard against data entry errors.
+- Admin: When copying a product, additional images tracked in the database can now be associated with the new product.
+- Admin: Order comments submitted via Admin > Orders are sanitized.
+- Admin: Customer statistics reports only link to customer and order details when the admin's profile allows access to those pages.
+- Admin: Images are only deleted when they are inside the images directory; image folders which are symbolic links are supported.
+- Admin: Improved output escaping on a number of admin pages, including Customers, Featured Products, Featured Categories, Specials, Banners, Zones, Gift Vouchers, Developers Tool Kit, Install SQL Patches, System Inspection and Who's Online.
+- Admin: Improved handling of module setting values, copied product attributes and product notification selections.
+- Admin: Gift voucher mail and send pages repeat their checks when processing.
+- Admin: Plugin Manager hardened against tampered requests.
+- Admin: Improved redaction of sensitive values in the admin activity log and configuration export.
+- Admin: Fixed - Display of the PayPal IPN transactions table.
+- **Core: PHP 8.6 compatibility: the database session handler has been updated, `session.use_strict_mode` is enabled by default, and return values have been removed from class and module constructors.**
+- **Core: Trusted Proxy support, so the correct visitor IP address and HTTPS status are detected when the store is behind a load balancer, CDN or reverse proxy.  See the new `TRUSTED_PROXIES` setting in `dist-configure.php`**.  Setting [TRUSTED_PROXIES for Cloudflare](/user/security/moving_to_cloudflare/#74-zen-cart-builds-with-trusted_proxies) is discussed in the Cloudflare documentation.
+- Core: Hostname lookups are no longer done on the storefront when `SESSION_IP_TO_HOST_ADDRESS` is false.
+- Core: Spider detection updated: blank lines in `spiders.txt` can no longer cause every visitor to be treated as a spider, and several AI crawlers have been added.
+- Core: The `robots_example.txt` file has been updated and expanded.
+- Core: Faster session garbage collection.
+- Core: Emails with invalid headers are rejected.
+- Core: Fixed - HTML tag stripping when building text-only emails.
+- Core: Non-breaking hyphens are converted to dashes in text-only emails.
+- Core: Ajax handlers now restrict the HTTP methods they accept.
+- Core: Ajax calls may now pass the security token in an `X-CSRF-Token` request header.
+- Core: X-Content-Type-Options: nosniff header added to the `responsive_classic` and `template_default` versions of `html_header.php`.
+- Core: Page names are escaped when building links.
+- Core: Improved handling of downloadable and customer-uploaded files.  Downloads are only available for orders whose status is within the Downloads Controller range.
+- Core: Fixed - Settings override handling, and boolean/scalar values in saved template settings.
+- Core: Fixed - Variable name conflict in `application_top.php`.
+- Core: Encapsulated plugins may now provide a `psr4Autoload.php` file to register their own autoloaders.
+- Core: Sideboxes, shipping modules and order total modules from disabled encapsulated plugins are no longer loaded.
+- Core: Updated packages: PHPMailer 7.5.0, MobileDetect 4.11.0, BaconQrCode, Aura Autoload and PHP polyfills.
+- **Installer: A clean install will no longer overwrite an existing store's configure files, or rebuild its database, using database settings which differ from the existing `configure.php`.  A reinstall into the same database still works; to install into a different database, delete the existing `configure.php` files first.**
+- Installer: Stricter handling of form submissions and upgrade authorization; values written to generated configure files are escaped.
+- **Payment: PayPal IPN handler hardening improvements.**
+- Payment: An order is only created when a valid payment module has been selected.
+- Payment: Idempotency guard added to Authorize.net to prevent duplicate charge submissions.
+- Payment: PayPal RESTful updated to v2.1.3.
+- Payment: Legacy PayPal fixes: create-account email for `paypalwpp`, debug logs and a missing constant in `paypaldp`, and auto-loaded observers are now included in `ipn_main_handler.php`.
+- Plugins: POSM updated to v6.2.0.
+- **Storefront: Gift certificate redemption, checkout spending and sending hardening.**
+- Storefront: An order which has already been paid (e.g. via PayPal or an off-site gateway) is no longer turned away when the gift certificate balance falls short; a note is added to the order instead.
+- Storefront: Fixed - Gift certificate recipient names containing characters such as `&` were double-escaped on the confirmation page and in emails.
+- Storefront: Coupons are revalidated at checkout, so a coupon which lapses (use limit reached, time expired) between the payment page and order creation is no longer applied.
+- Storefront: Per-product fixed-amount coupons no longer discount more than the value of the products they apply to, and respect the coupon's sale-item exclusion.
+- Storefront: Throttling added to product reviews and gift certificate redemptions.
+- Storefront: Guest checkout customers must create a full account before writing a review.
+- Storefront: Non-captcha anti-spam checks added to the Ask a Question page.
+- Storefront: Improved output escaping in the Contact Us email, order status page and account history page.
+- Storefront: Hard cap on the number of different items in the cart, also applied when a saved basket is restored at login; restored cart attributes are sanitized.
+- Storefront: Unnecessary category queries are skipped on cart, checkout and account pages.
+- Storefront: A nonexistent `products_id` on a product info page now returns a 404 directly instead of redirecting to itself.
+- Storefront: The "Sort by" dropdown on the product listing page may now be suppressed using `$show_sort_by_on_product_listing` in `site_specific_overrides.php`.
+- Storefront: Fixed - Broken mobile menu in `responsive_classic`.
+- Storefront: Fixed - Featured Categories error when there are none to display.
+- Storefront: Fixed - "Call for price" products were still showing a price.
+- Storefront: Fixed - "Buy Now" returned a 406 error when `HTTP_HOST` included a port.
+- Storefront: Fixed - Search on prices when prices are displayed with tax.
+
 
 ## 2.2.2
 The improvements in v2.2.2 include the following.  The changes which are most notable are bolded.

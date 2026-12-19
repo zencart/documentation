@@ -20,6 +20,13 @@ Consult the online docs for Release-Specific considerations to note regarding th
 A detailed list of all edits to all files can be seen on Github at:  
 [v2.0.0...v2.1.0](https://github.com/zencart/zencart/compare/v2.0.0...v2.1.0)  
 
+
+----
+All Changes in v2.1.1
+=======================
+See the 2.1.1 patch information in the [Security Patch page](/user/about_us/security_releases/).
+
+----
 CHANGED Files in v2.1.0
 =======================
 

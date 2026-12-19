@@ -29,7 +29,19 @@ This document lists things you may wish to take into account as you upgrade.  Th
 ### Zen Cart 2.3.0 
 - No specific warnings.
 
-### Zen Cart 2.2.0 
+### Zen Cart 2.2.3
+
+- See the Zen Cart 2.2.2 Release Announcement for special guidance which applies to stores upgrading from Zen Cart 2.2.1/2.2.2. 
+- If you are using Cloudflare or any other proxy, please see the [TRUSTED_PROXIES documentation](/user/security/moving_to_cloudflare/#74-zen-cart-builds-with-trusted_proxies).
+- You may wish to review any non-superuser [Admin Profiles](/user/admin_pages/admins/admin_profiles/) to ensure they have the desired page permissions.
+- The [storefront site specific overrides](/user/customizing/site_specific_overrides/) has a new setting `show_sort_by_on_product_listing` which controls the display of the Sort By dropdown on the listing page.
+- In PHP 8.6, `session.use_strict_mode` is enabled by default, and this setting is used in Zen Cart 2.2.3.  The impact is that PHP will enforce a check to see if the requested session id exists. 
+- Shopping carts are now limited to 50 file uploads and 200 distinct line items.
+- The `robots_example.txt` file has been significantly updated, but note that creating a `robots.txt` file for your site is a storeowner responsibility.   
+
+### Zen Cart 2.2.0
+
+This covers 2.2.1 and 2.2.2 
 
 - The notifier `NOTIFY_ADMIN_INVOICE_HEADERS_AFTER_TAX` was misspelled in older releases as `NOTIFY_ADMIN_INVOIVE_HEADERS_AFTER_TAX`.  Users of this notifier should update to the corrected spelling. 
 - The `fields` property in the `Product` class has been removed.  Plugins should use the `getData()` or `getDataForLanguage()` methods of the `Product` class instead.

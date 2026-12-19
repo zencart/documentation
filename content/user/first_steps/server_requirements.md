@@ -28,6 +28,8 @@ Please note that the  lower versions of PHP in a supported range are only intend
 
 *   <font class="text-attention">**Zen Cart v3.0.x** (IN DEVELOPMENT) is being designed for PHP 8.3 through PHP 8.6</font><br>
 *   <font class="text-attention">**Zen Cart v2.3.x** (IN DEVELOPMENT) is designed for PHP 8.2 through PHP 8.6</font><br>
+*   <font color="text-attention">**Zen Cart v2.2.3** is designed for PHP 8.2 through PHP 8.6</font>.<br>
+*   <font color="text-attention">**Zen Cart v2.2.1-v2.2.2** is designed for PHP 8.2 through PHP 8.5</font>.<br>
 *   <font class="text-attention">**Zen Cart v2.2.x** (final version: 2.2.2) is designed for PHP 8.2 through PHP 8.5</font><br>
 *   <font class="text-attention">**Zen Cart v2.1.x** (final version: 2.1.0) is designed for PHP 8.0 through PHP 8.3</font> (v2.1.0 WILL trigger some deprecation messages on PHP 8.4)<br>
 *   <font class="text-attention">**Zen Cart v2.0.x** (final version 2.0.1) is designed for PHP 8.0 through PHP 8.3</font> (v2.0.x and older WILL trigger errors on PHP 8.4)<br>
@@ -47,7 +49,7 @@ Please note that the  lower versions of PHP in a supported range are only intend
 
 PHP compatibility requirements of Plugins may vary. Consult each plugin's documentation and support discussion-thread for details.  
 
-<font class="text-attention"> **Using the latest version of Zen Cart is always recommended for maximum compatibility.** </font>
+<font class="text-attention"> **Using the latest released version of Zen Cart is always recommended.** </font>
 
 ### Which PHP version should I use?
 
