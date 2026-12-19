@@ -1,6 +1,6 @@
-<div style="border: 2px solid #ff9d2c; margin: 5px; padding: 10px;">
+<div class="release-welcome" style="border: 2px solid #ff9d2c; margin: 5px; padding: 10px;">
 
-## Welcome to Zen Cart™ [![Zen Cart®](/release/zen-cart-logo.png "Zen Cart®")](./index.html)
+## Welcome to Zen Cart™ [![Zen Cart®](/release/zen-cart-logo.png "Zen Cart®")](/release/)
 
 _Dear Zen Cart User_,
 

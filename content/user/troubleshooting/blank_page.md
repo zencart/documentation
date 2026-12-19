@@ -28,7 +28,7 @@ Best to re-upload and ensure that there are no errors, and that no files are lef
 You can easily verify that you do not have any zero byte files in your 
 installation by using the [Changed Files plugin](https://www.zen-cart.com/downloads.php?do=file&id=2193). 
 
-<font color="#a52a2a">**Failed uploads are the MOST COMMON CAUSE of all website problems.** </font>
+<span class="text-attention">**Failed uploads are the MOST COMMON CAUSE of all website problems.** </span>
 
 ## 2\. Have you created any syntax errors in your customizations and/or file edits?
 
@@ -136,7 +136,7 @@ Kinds of errors:
 
 How to read the errors:  
 
-*   Note that many error/warning messages will be a result of previous error/warning messages.  <font color="#FF0000">**Deal with them in the order they appear**,</font> and don't spend time on the later errors until the earlier ones are dealt with first.
+*   Note that many error/warning messages will be a result of previous error/warning messages.  <font class="text-attention">**Deal with them in the order they appear**,</font> and don't spend time on the later errors until the earlier ones are dealt with first.
 *   One of the MOST COMMON errors you'll see is addressed here: [Warning: Headers Already Sent ...](/user/troubleshooting/warning_headers_already_sent/).
 *   Use the search option on this page to find answers to any other errors you find.
 
@@ -153,7 +153,7 @@ The [Upgrading plugins to 1.5.8](/dev/plugins/upgrading_to_158) page shows some 
 
 ### Advanced Developer Option. (THIS APPROACH IS *NOT* NEEDED FOR MOST SITUATIONS!!!!)
 
-While **<font color="#ff0000">the built-in myDEBUG-xxxxxx.log method above is far more reliable and secure</font>** (since messages are never shown in your customers' browser), another way to help identify ***where*** an error is happening is to show the errors on your browser. The drawback to this is that your customers can also see the errors, and search engines might catch them too, which could be embarrassing, AND WILL CAUSE YOUR SITE TO FAIL PCI SECURITY SCANS.  
+While **<font class="text-attention">the built-in myDEBUG-xxxxxx.log method above is far more reliable and secure</font>** (since messages are never shown in your customers' browser), another way to help identify ***where*** an error is happening is to show the errors on your browser. The drawback to this is that your customers can also see the errors, and search engines might catch them too, which could be embarrassing, AND WILL CAUSE YOUR SITE TO FAIL PCI SECURITY SCANS.
 
 To attempt to show PHP debug errors on-screen, create and upload a new file, like this:  
 Filename: **/includes/<u>local</u>/configure.php**  

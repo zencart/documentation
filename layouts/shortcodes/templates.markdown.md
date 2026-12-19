@@ -1,0 +1,1 @@
+Contributed responsive templates are available in the [Zen Cart Plugins Directory](https://www.zen-cart.com/plugins/type/template-packages-responsive-design-vb2). You can also view [legacy templates](https://www.zen-cart.com/plugins/type/template-packages-legacy-vb13), but your final template should be responsive for mobile devices.

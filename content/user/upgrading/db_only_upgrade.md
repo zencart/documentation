@@ -5,7 +5,7 @@ category: Upgrading
 weight: 8 
 ---
 
-<font size="12" color="red">Warning!</font>
+<font size="12" class="text-attention">Warning!</font>
 
 This is not the [standard upgrade procedure](/user/upgrading/detailed_upgrading/).  It will DEFINITELY cause you to lose functionality associated with your older customizations and could break things as you will have configuration settings with no associated files (sideboxes, template, etc.).  
 

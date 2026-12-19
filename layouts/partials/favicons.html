@@ -1,0 +1,8 @@
+<link rel="shortcut icon" href="{{ "favicons/favicon.ico" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "favicons/apple-touch-icon-180x180.png" | relURL }}" sizes="180x180">
+{{ range slice 16 32 }}
+<link rel="icon" type="image/png" href="{{ printf "favicons/favicon-%dx%d.png" . . | relURL }}" sizes="{{ . }}x{{ . }}">
+{{ end }}
+{{ range slice 36 48 72 96 144 192 }}
+<link rel="icon" type="image/png" href="{{ printf "favicons/android-%dx%d.png" . . | relURL }}" sizes="{{ . }}x{{ . }}">
+{{ end }}

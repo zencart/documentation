@@ -1,7 +1,11 @@
-{{ with .Site.Params.algolia_docsearch }}
+{{ with .Site.Params.algolia_docsearch_enabled }}
      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3" />
 {{ end }}
 {{ with .Params.customCss }}<link rel="stylesheet" href="{{ . }}" />{{ end }}
+
+{{ if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.Home.Permalink | jsonify | safeJS }}</script>
+{{ end }}
 
 <script src="https://aid.myzencartzone.com/s/7078af2f5db0c9b9.js" defer></script>
 

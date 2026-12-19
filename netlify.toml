@@ -1,13 +1,17 @@
 [build]
-command = "hugo -b https://docs.zen-cart.com"
+command = "hugo --environment staging --baseURL \"${DEPLOY_PRIME_URL%/}/\""
 publish = "public"
 
+[build.environment]
+HUGO_VERSION = "0.166.0"
+NODE_VERSION = "24"
+
+[context.production]
+command = "npm run build"
+
 [context.production.environment]
-HUGO_VERSION = "0.103.0"
 HUGO_ENV = "production"
 
-[context.deploy-preview.environment]
-HUGO_VERSION = "0.103.0"
 
 [[redirects]]
   from = "https://zencartdocs.netlify.com/*"

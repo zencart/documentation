@@ -80,7 +80,7 @@ In this example scenario we want the large picture to be either 480 pixels wide 
 1. Gather all the images in a folder on your hard drive.  
 2. Copy all the landscape orientated pics to a new folder (call it **landscape**)  
 3. Copy all the portrait-orientated pics to another new folder (**portrait**)  
-4. Run your image editor's batch processor (<font color="red">you’ll have to find out how to do this from your image-editor manual/help files</font>) on the files in the **landscape** folder to re-size them all to the same width (use 480px – and if you are using standard digital photos, this should give you a height of 360)  
+4. Run your image editor's batch processor (<font class="text-attention">you’ll have to find out how to do this from your image-editor manual/help files</font>) on the files in the **landscape** folder to re-size them all to the same width (use 480px – and if you are using standard digital photos, this should give you a height of 360)<br>
 5. Repeat the above on the files in the **portrait** folder to re-size them all to the same height (i.e. 480px – should give you a width of 360)  
 6. Now run another batch process on the two folders to  
 • Resize your canvas or paper (depending on what your image editor calls it) to 500 pixels x 500 pixels and set the canvas or paper color you want with the image centered. (Using a canvas slightly larger than your picture ensures a margin from anything else that may be on the webpage.)  

@@ -45,7 +45,7 @@ RewriteCond %{REQUEST_URI} !^/NeW-NamE4u [NC]
 
 ## Zen Cart v1.3.x:
 
-### A - (<font color="#FF0000">This step for Zen Cart v1.3.x ONLY:</font> ) 
+### A - (<font class="text-attention">This step for Zen Cart v1.3.x ONLY:</font> )
 Edit `/admin/includes/configure.php`
 
 **<font color="#800080">IMPORTANT NOTE: <font size="4">If you're using Zen Cart v1.5.0 or newer, you can skip this step</font>, and proceed to step B to rename the folder using your FTP program.  With v1.5.0 there's no need to edit your configure.php file when renaming your admin folder.</font>**
@@ -59,9 +59,9 @@ For maximum security, you may want to consider that new folder name should inclu
 
 **When editing, make sure you leave all the `/` (slashes) alone.**  
 
-<font size="5" color="#ff0000">**DO NOT USE SEARCH-AND-REPLACE TO DO THESE EDITS!!!!!!!!!!!**</font>
+<font size="5" class="text-attention">**DO NOT USE SEARCH-AND-REPLACE TO DO THESE EDITS!!!!!!!!!!!**</font>
 
-<font size="5" color="#FF0000">Change ONLY THE WORD <font color="#0000FF">**admin**</font>, in 3 places, AS SHOWN HERE:</font>
+<font size="5" class="text-attention">Change ONLY THE WORD <font color="#0000FF">**admin**</font>, in 3 places, AS SHOWN HERE:</font>
 
 Change this section:
 
@@ -96,7 +96,7 @@ define('DIR_FS_CATALOG', '/home/mystore.com/www/public/');
 
 Now, you must upload the changes back to the server, using your FTP program.  
 
-<font size="4" color="#ff0000">**IMPORTANT NOTE:** Your configure.php file should be set as Read-Only for normal use. So, **you'll need to make it Writable before you'll be able to upload/save your changes** to the file.  (In *some* cases, your server might require you to DELETE the file from your server before you can upload the edited version to replace it.)  
+<font size="4" class="text-attention">**IMPORTANT NOTE:** Your configure.php file should be set as Read-Only for normal use. So, **you'll need to make it Writable before you'll be able to upload/save your changes** to the file.  (In *some* cases, your server might require you to DELETE the file from your server before you can upload the edited version to replace it.)<br>
 Be sure to make it Read-Only again when finished.  Often you can right-click the file in your FTP program and change the permissions settings there.  There's another FAQ article on how to change file permissions on different hosting servers.</font>  
 
 ## B - Rename the Admin folder
@@ -114,7 +114,7 @@ For example instead of visiting `www.example.com/admin/` visit `www.example.com/
 Use of [SSL](http://en.wikipedia.org/wiki/SSL "http://en.wikipedia.org/wiki/SSL") is highly recommended to protect your and your customers information. 
 [Learn how to enable SSL on your site](/user/installing/enable_ssl/).
 
-## <font color="#000000">D - What if it doesn't work?</font>
+## D - What if it doesn't work?
 
-If it doesn't work, then you've missed one or more of the steps. <font color="#ff0000">**THE MOST COMMON MISTAKE is ignoring the read-only vs writable alert**</font> in **<font color="#ff0000">BRIGHT RED TEXT</font>** in step A.  
+If it doesn't work, then you've missed one or more of the steps. <font class="text-attention">**THE MOST COMMON MISTAKE is ignoring the read-only vs writable alert**</font> in **<font class="text-attention">BRIGHT RED TEXT</font>** in step A.<br>
 The second most common mistake is changing the WRONG THINGS!  In step A, change ONLY the word "/admin/" in the 3 places shown.

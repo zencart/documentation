@@ -1,10 +1,20 @@
 <div class="td-content">
 	<h1>{{ .Title }}</h1>
 	{{ with .Params.description }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
-	{{ .Content }}
+	{{ if or .Params.legacy_source (and .File (eq .File.Ext "html")) }}
+		{{ $legacy := .RawContent }}
+		{{ with .Params.legacy_source }}{{ $legacy = readFile . }}{{ end }}
+		{{ $legacy = replaceRE `(?s)^.*?<body[^>]*>\s*<div class="container">` "" $legacy }}
+		{{ $legacy = replaceRE `(?s)</div>\s*</body>\s*</html>\s*$` "" $legacy }}
+		{{ $legacy = replaceRE `(?s)<section id="pageHeader">.*?</section>\s*<!-- End pageHeader //-->` `<span id="pageHeader"></span>` $legacy }}
+		{{ $legacy = replace $legacy `src="osi-certified-120x100.png"` `src="/release/osi-certified-120x100.png"` }}
+		<div class="release-legacy">{{ $legacy | safeHTML }}</div>
+	{{ else }}
+		{{ .Content }}
+	{{ end }}
 
    {{ partial "morehelp.html" . }}
-	{{ if (and (not .Params.hide_feedback) (.Site.Params.ui.feedback.enable) (.Site.GoogleAnalytics)) }}
+	{{ if (and (not .Params.hide_feedback) (.Site.Params.ui.feedback.enable) (.Site.Config.Services.GoogleAnalytics.ID)) }}
 		{{ partial "feedback.html" .Site.Params.ui.feedback }}
 		<br />
 	{{ end }}

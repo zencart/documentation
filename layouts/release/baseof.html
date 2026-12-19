@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="{{ .Site.Language.Lang }}" class="no-js">
   <head>
-    {{ partial "head.html" . }}
+    {{- $head := partial "head.html" . -}}
+    {{- if or .Params.legacy_source (and .File (eq .File.Ext "html")) -}}
+      {{/* Preserve the legacy files' robots directive without adding a second tag. */}}
+      {{- $head = replace $head `name="robots" content="index, follow"` `name="robots" content="noindex, nofollow"` -}}
+    {{- end -}}
+    {{ $head | safeHTML }}
     <!-- Override normal page styling for maximum code visibility -->
     <style>
     .td-content > pre {
@@ -9,12 +14,15 @@
        max-width: 100% !important;
     }
     main {
-      flex: unset !important; 
       max-width: 100% !important; 
+    }
+    @media (min-width: 768px) {
+      main { flex: 1 1 0 !important; min-width: 0; }
     }
     </style>
   </head>
   <body class="td-{{ .Kind }}">
+    {{ partial "llms-directive.html" . }}
     <header>
       {{ partial "navbar.html" . }}
     </header>
@@ -25,7 +33,7 @@
                {{ partial "release_sidebar.html" . }}
           </div>
           <!-- no TOC --> 
-          <main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+          <main class="col-12 col-md-9 col-xl-8 ps-md-5" role="main">
             {{ if not .Site.Params.ui.breadcrumb_disable }}{{ partial "breadcrumb.html" . }}{{ end }}
             {{ block "main" . }}{{ end }}
           </main>
