@@ -82,6 +82,8 @@ Ask your host whether your/their mailserver is blacklisted by anyone. If so, try
 
 Is your account's SPF record correct? DKIM?  In cPanel you can add SPF and DKIM records using the "Email Deliverability" application.   Work with your hoster if you are unsure about this.
 
+If you manage DNS in cPanel, use **Email Deliverability** to review your SPF and DKIM settings. To check whether a message from your store actually passes SPF and DKIM, send a test email and check the receiving mail server's `Authentication-Results` header.
+
 AOL and Hotmail dump emails originating from server/client IP addresses that fail DNS reverse lookup. You should talk to your webhost to ensure that your webserver and hosting account / domain are properly configured with a PTR or DNS reverse lookup.
 
 ### Email Treated As Spam?
