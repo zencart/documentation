@@ -31,7 +31,7 @@ This document lists things you may wish to take into account as you upgrade.  Th
 
 ### Zen Cart 2.2.3
 
-- See the Zen Cart 2.2.2 Release Announcement for special guidance which applies to stores upgrading from Zen Cart 2.2.1/2.2.2. 
+- See the Zen Cart [2.2.3 Release Announcement](https://www.zen-cart.com/threads/207577#post-1348470) for special guidance which applies to stores upgrading from Zen Cart 2.2.1/2.2.2.  Note that patches are also available for Zen Cart versions 2.0.1 and 2.1.0. 
 - If you are using Cloudflare or any other proxy, please see the [TRUSTED_PROXIES documentation](/user/security/moving_to_cloudflare/#74-zen-cart-builds-with-trusted_proxies).
 - You may wish to review any non-superuser [Admin Profiles](/user/admin_pages/admins/admin_profiles/) to ensure they have the desired page permissions.
 - The [storefront site specific overrides](/user/customizing/site_specific_overrides/) has a new setting `show_sort_by_on_product_listing` which controls the display of the Sort By dropdown on the listing page.

@@ -89,7 +89,7 @@ If you are a language file developer trying to figure out what changes need to b
 
 **Please note: 2.3.0 has not been released yet**
 
-**Please note: many fixes which were initially targeted for 2.3.0 were backported to 2.2.3.  If you are upgrading from 2.2.1/2.2.2, please see the [2.2.3 what's new file](/release/whatsnew_2.2.0#223).**
+**Please note: many fixes which were initially targeted for 2.3.0 were backported to 2.2.3.  If you are upgrading from 2.2.2 or lower, please see the [2.2.3 what's new file](/release/whatsnew_2.2.0#223).**
 
 - Admin - Fixed Copy Product error caused by a call to `zen_config()`, which does not exist in 2.3 (#7910)
 - Admin - Expandable textarea in define-pages editor

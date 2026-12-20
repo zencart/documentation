@@ -9,34 +9,23 @@ category: release
 
 ## Post-Release Tasks for the Zen Cart Forum 
 
-### Add the new version to the Zen Cart Version dropdown on the forum
+### Add the new version to the "Compatible Zen Cart Versions" list for a plugin
 
 (Note that some steps will not be required for patch releases or pre-releases.)
 
-<img src="/images/forum_version_selection.png"> 
+<img src="/images/forum_version_selection_new.png"> 
 <br><br>
 
 Steps: 
 
 - Login to the admin panel for zen-cart.com.  For instructions, see 
 [infrastructure repo](https://github.com/zencart/infrastructure).  (Team members only.)
-- Thread Prefixes -> Thread prefix manager 
-- Where it says "Zen Cart version", click on Add Prefix 
+- Plugins > Zen Cart Versions
+- Click "New Zen Cart Version" at the top right. 
 
-<img src="/images/thread_prefix_manager.png"> 
-<br><br>
-
-- then set prefix id, title (both) to the version 
-e.g. v158
-- leave display order as 10 
-- click Save
-
-### Add the new version as a checkbox to the plugin version list. 
+The new version will automatically be added as a checkbox to the plugin version list. 
 
 (Note that this is not required for patch releases.)
-
-<img src="/images/plugin_version_selection.png"> 
-<br><br>
 
 
 ## Other Post-Release Tasks 
