@@ -21,7 +21,7 @@ npm ci
 npm run hugo -- server
 ```
 
-Open the local URL printed by Hugo. Go downloads the Docsy module automatically; a Git submodule update is not needed. Use the npm script when running Hugo so it can find the project's Dart Sass executable. To reproduce the Netlify production build and check representative outputs:
+Open the local URL printed by Hugo. Go downloads the Docsy module automatically; a Git submodule update is not needed. Always run Hugo through the npm script (`npm run hugo -- …`): `scripts/hugo.js` puts the native Dart Sass executable from `sass-embedded` first on PATH. A bare `hugo` command, or the `node_modules/.bin/sass` link (which npm may point at the pure-JS `sass` package), cannot compile the site's SCSS. To reproduce the Netlify production build and check representative outputs:
 
 ```sh
 npm run build

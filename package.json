@@ -2,8 +2,8 @@
   "name": "zen-cart-documentation",
   "private": true,
   "scripts": {
-    "hugo": "hugo",
-    "build": "hugo --environment production --baseURL https://docs.zen-cart.com/"
+    "hugo": "node scripts/hugo.js",
+    "build": "node scripts/hugo.js --environment production --baseURL https://docs.zen-cart.com/"
   },
   "devDependencies": {
     "sass-embedded": "1.106.1"

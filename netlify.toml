@@ -1,5 +1,5 @@
 [build]
-command = "hugo --environment staging --baseURL \"${DEPLOY_PRIME_URL%/}/\""
+command = "npm run hugo -- --environment staging --baseURL \"${DEPLOY_PRIME_URL%/}/\""
 publish = "public"
 
 [build.environment]

@@ -35,6 +35,8 @@ But we decided to do a 2.2.3 release after all to make the security and robustne
 
 2.2.3 is a full release for upgraders from 2.1.x or prior releases.  A patch version is also provided as a drop in update to Zen Cart 2.2.2 and 2.2.1.  
 
+The most important changes are also provided as patches for Zen Cart 2.0.1 and 2.1.0.  See the [2.2.3 Release Announcement](https://www.zen-cart.com/threads/207577#post-1348470) for details. 
+
 ## 2.2.2
 Zen Cart 2.2.2 has been released; changes are now listed in [What's New in 2.2.x](/release/whatsnew_2.2.0).
 
