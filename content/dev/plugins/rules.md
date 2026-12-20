@@ -53,6 +53,9 @@ An "uninstall" SQL script should be included as well so the end user can uninsta
 - Please use standard names as shown in this documentation for the admin folder (`YOUR_ADMIN`) and the current template (`YOUR_TEMPLATE`).  
 - Please *do not* use embedded spaces in filenames or folder names.  For example, instead of `modified files`, use `modified_files`.
 
+### Compatibility 
+
+If your plugin depends on a specific version of Zen Cart, check in the `ScriptedInstaller.php` file.  See `zc_plugins/POSM/v6.2.0/Installer/ScriptedInstaller.php` in Zen Cart 2.2.3 as an example. 
 
 ## Unacceptable Submissions
 - It is *not* acceptable to submit crippled modules which are only teasers for paid services. ie:  a "limited" module with a sales pitch for a "full featured" commercial add-on is not permitted.

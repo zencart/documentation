@@ -20,9 +20,243 @@ Consult the online docs for Release-Specific considerations to note regarding th
 A detailed list of all edits to all files can be seen on Github at:  
 [v2.1.0...v2.2.2](https://github.com/zencart/zencart/compare/v2.1.0...v2.2.2)  
 
+----
+CHANGED Files in v2.2.3
+=======================
+- ipn_main_handler.php
+- ajax.php
+- zc_plugins/ScanAdditionalImages/v1.0.0/catalog/includes/classes/ajax/zcAjaxScanAdditionalImages.php
+- zc_plugins/DisplayLogs/v3.0.3/*
+- zc_plugins/POSM/v6.1.1/*
+- zc_plugins/SystemInspection/1.6.0/*
+- includes/auto_loaders/paypal_ipn.core.php
+- includes/extra_datafiles/dist-site_specific_overrides.php
+- includes/classes/shopping_cart.php
+- includes/classes/vendors/*
+- includes/classes/vendors/polyfill-mbstring/bootstrap.php
+- includes/classes/Settings.php
+- includes/classes/ViewBuilders/PluginManagerController.php
+- includes/classes/traits/Singleton.php
+- includes/classes/shipping.php
+- includes/classes/cache.php
+- includes/classes/class.search.php
+- includes/classes/ResourceLoaders/BaseLanguageLoader.php
+- includes/classes/ResourceLoaders/FilesLanguageLoader.php
+- includes/classes/ResourceLoaders/ArraysLanguageLoader.php
+- includes/classes/ResourceLoaders/LanguageLoader.php
+- includes/classes/ResourceLoaders/SideboxFinder.php
+- includes/classes/payment.php
+- includes/classes/Request.php
+- includes/classes/order_total.php
+- includes/classes/upload.php
+- includes/classes/SessionHandler.php
+- includes/classes/PluginManager.php
+- includes/classes/PluginSupport/ScriptedInstallHelpers.php
+- includes/classes/db/mysql/query_factory.php
+- includes/classes/observers/auto.downloads_via_streaming.php
+- includes/classes/observers/auto.downloads_via_redirect.php
+- includes/classes/observers/auto.non_captcha_observer.php
+- includes/classes/observers/auto.downloads_via_aws.php
+- includes/classes/ajax/zcAjaxAdminSessionChange.php
+- includes/classes/ajax/zcAjaxAdminNotifications.php
+- includes/classes/ajax/zcAjaxAdminDatePickerDateCheck.php
+- includes/classes/ajax/zcAjaxPayment.php
+- includes/classes/ajax/zcAjaxSelect2Lookups.php
+- includes/classes/ProductConfigurationSwitch.php
+- includes/init_includes/init_sanitize.php
+- includes/init_includes/init_category_path.php
+- includes/init_includes/init_templates.php
+- includes/init_includes/init_sessions.php
+- includes/init_includes/init_customer_auth.php
+- includes/init_includes/init_file_db_names.php
+- includes/init_includes/init_add_crumbs.php
+- includes/languages/english/lang.product_reviews_write.php
+- includes/languages/english/lang.checkout_payment_address.php
+- includes/languages/english/modules/order_total/lang.ot_gv.php
+- includes/languages/english/lang.checkout_shipping_address.php
+- includes/languages/lang.english.php
+- includes/version.php
+- includes/spiders.txt
+- includes/functions/functions_general_shared.php
+- includes/functions/html_output.php
+- includes/functions/functions_categories.php
+- includes/functions/php_polyfills.php
+- includes/functions/functions_products.php
+- includes/functions/sessions.php
+- includes/functions/banner.php
+- includes/functions/plugin_support.php
+- includes/functions/functions_prices.php
+- includes/functions/functions_traffic.php
+- includes/functions/functions_gvcoupons.php
+- includes/functions/whos_online.php
+- includes/functions/functions_files.php
+- includes/functions/functions_customers.php
+- includes/functions/functions_lookups.php
+- includes/functions/functions_attributes.php
+- includes/functions/functions_ezpages.php
+- includes/functions/functions_email.php
+- includes/modules/pages/password_forgotten/header_php.php
+- includes/templates/responsive_classic/common/html_header.php
+- includes/templates/responsive_classic/templates/tpl_modules_mobile_menu.php
+- includes/templates/template_default/common/html_header.php
+- includes/templates/template_default/templates/tpl_featured_categories_default.php
+- includes/templates/template_default/templates/tpl_gv_send_default.php
+- includes/templates/template_default/templates/tpl_modules_listing_display_order.php
+- includes/templates/template_default/templates/tpl_ajax_checkout_confirmation_default.php
+- includes/psr4Autoload.php
+- includes/modules/checkout_new_address.php
+- includes/modules/column_left.php
+- includes/modules/create_account.php
+- includes/modules/payment/authorizenet.php
+- includes/modules/payment/paypaldp.php
+- includes/modules/payment/cod.php
+- includes/modules/payment/paypalwpp.php
+- includes/modules/payment/freecharger.php
+- includes/modules/payment/moneyorder.php
+- includes/modules/payment/paypal/paypal_functions.php
+- includes/modules/payment/paypal/paypal_curl.php
+- includes/modules/payment/paypal/paypal_currency_check.php
+- includes/modules/payment/paypal/paypal_admin_notification.php
+- includes/modules/payment/paypal/paypalwpp_admin_notification.php
+- includes/modules/payment/authorizenet_aim.php
+- includes/modules/payment/paypal.php
+- includes/modules/downloads.php
+- includes/modules/shipping/zones.php
+- includes/modules/shipping/flat.php
+- includes/modules/shipping/storepickup.php
+- includes/modules/shipping/freeoptions.php
+- includes/modules/shipping/freeshipper.php
+- includes/modules/shipping/item.php
+- includes/modules/shipping/perweightunit.php
+- includes/modules/shipping/table.php
+- includes/modules/checkout_process.php
+- includes/modules/column_right.php
+- includes/modules/shipping_estimator.php
+- includes/modules/order_total/ot_total.php
+- includes/modules/order_total/ot_subtotal.php
+- includes/modules/order_total/ot_loworderfee.php
+- includes/modules/order_total/ot_gv.php
+- includes/modules/order_total/ot_cod_fee.php
+- includes/modules/order_total/ot_tax.php
+- includes/modules/order_total/ot_shipping.php
+- includes/modules/order_total/ot_group_pricing.php
+- includes/modules/order_total/ot_coupon.php
+- includes/modules/pages/account_history_info/header_php.php
+- includes/modules/pages/checkout_confirmation/header_php.php
+- includes/modules/pages/contact_us/header_php.php
+- includes/modules/pages/gv_send/header_php.php
+- includes/modules/pages/checkout_shipping/header_php.php
+- includes/modules/pages/order_status/header_php.php
+- includes/modules/pages/popup_image_additional/header_php.php
+- includes/modules/pages/gv_redeem/header_php.php
+- includes/modules/pages/download/header_php.php
+- includes/modules/pages/product_reviews_write/header_php.php
+- includes/modules/pages/password_reset/header_php.php
+- includes/modules/pages/login/header_php.php
+- includes/modules/pages/address_book_process/header_php.php
+- includes/dist-configure.php
+- includes/application_top.php
+- admin/alert_page.php
+- admin/stats_products_purchased.php
+- admin/mfa.php
+- admin/packingslip.php
+- admin/zones.php
+- admin/featured.php
+- admin/attributes_controller.php
+- admin/salemaker.php
+- admin/stats_customers_referrals.php
+- admin/banner_manager.php
+- admin/admin_activity.php
+- admin/gv_queue.php
+- admin/includes/classes/AdminNotifications.php
+- admin/includes/classes/class.admin.zcObserverLogWriterTextfile.php
+- admin/includes/classes/WhosOnline.php
+- admin/includes/classes/class.admin.zcObserverLogEventListener.php
+- admin/includes/classes/class.admin.zcObserverLogWriterDatabase.php
+- admin/includes/classes/split_page_results.php
+- admin/includes/classes/VersionServer.php
+- admin/includes/init_includes/init_sanitize.php
+- admin/includes/init_includes/init_pci_settings.php
+- admin/includes/init_includes/init_admin_auth.php
+- admin/includes/init_includes/init_file_db_names.php
+- admin/includes/init_includes/init_errors.php
+- admin/includes/languages/english/lang.configuration.php
+- admin/includes/languages/english/lang.category_product_listing.php
+- admin/includes/languages/english/lang.login.php
+- admin/includes/languages/english/lang.plugin_manager.php
+- admin/includes/languages/lang.english.php
+- admin/includes/header.php
+- admin/includes/application_bootstrap.php
+- admin/includes/functions/html_output.php
+- admin/includes/functions/admin_access.php
+- admin/includes/functions/configuration_checks.php
+- admin/includes/functions/general.php
+- admin/includes/modules/update_product.php
+- admin/includes/modules/newsletters/product_notification.php
+- admin/includes/modules/copy_product_confirm.php
+- admin/includes/modules/copy_product.php
+- admin/includes/dist-configure.php
+- admin/includes/application_top.php
+- admin/product_types.php
+- admin/gv_sent.php
+- admin/record_artists.php
+- admin/featured_categories.php
+- admin/configuration.php
+- admin/specials.php
+- admin/gv_mail.php
+- admin/developers_tool_kit.php
+- admin/manufacturers.php
+- admin/index_setup_wizard.php
+- admin/users.php
+- admin/invoice.php
+- admin/downloads_manager.php
+- admin/sqlpatch.php
+- admin/whos_online.php
+- admin/modules.php
+- admin/stats_customers.php
+- admin/record_company.php
+- admin/reviews.php
+- admin/coupon_admin.php
+- admin/plugin_manager.php
+- admin/popup_image.php
+- admin/password_forgotten.php
+- admin/index_dashboard.php
+- admin/customers.php
+- admin/paypal.php
+- admin/profiles.php
+- admin/banner_statistics.php
+- admin/orders.php
+- README.md
+- robots_example.txt
+
+NEW Folders in v2.2.3
+=====================
+
+For each of these, assume the entire directory is new.
+
+- admin/includes/fontawesome
+- admin/includes/fonts
+- includes/classes/vendors/*
+- zc_install/*
+- zc_plugins/*
+
+NEW Files in v2.2.3
+===================
+- includes/routing_map.php
+- includes/query_string_checks.php
+
+----
+
 CHANGED Files in v2.2.2
 =======================
 - zc_install/includes/version.php
+- zc_install/sql/install/mysql_zencart.sql
+- zc_install/sql/updates/mysql_upgrade_zencart_220.sql
+- includes/version.php
+
+No files were added or deleted in v2.2.2.
+
+----
 
 NEW Folders in v2.2.1
 =====================

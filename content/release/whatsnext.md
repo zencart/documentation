@@ -28,7 +28,12 @@ The improvements included and under consideration for inclusion in v3.0.0 are as
 The improvements which will be included in v2.3.0 are as listed in [What's New in 2.3.0  page](/release/whatsnew_2.3.0/).
 
 ## 2.2.3
-The size of 2.2.3 grew to the point where we felt a new minor release was required.  The release will be called 2.3.0.
+Zen Cart 2.2.3 has been released; changes are now listed in [What's New in 2.2.x](/release/whatsnew_2.2.0).
+
+Initially we thought we would forego the 2.2.3 release in favor of 2.3.0. 
+But we decided to do a 2.2.3 release after all to make the security and robustness improvements we've been working on available as soon as possible. 
+
+2.2.3 is a full release for upgraders from 2.1.x or prior releases.  A patch version is also provided as a drop in update to Zen Cart 2.2.2 and 2.2.1.  
 
 ## 2.2.2
 Zen Cart 2.2.2 has been released; changes are now listed in [What's New in 2.2.x](/release/whatsnew_2.2.0).

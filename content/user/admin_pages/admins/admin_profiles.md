@@ -13,9 +13,9 @@ The profile for each administrator can be seen in the [Admins > Admin Users](/us
 
 ![Admin Users](/images/admin_users_2.png)
 
-The `Superuser` profile has access to all the functions in admin.
+The `Superuser` profile has access to all the pages in admin.
 
-All other profiles have access to a subset of functions, which is defined by 
+All other profiles have access to a subset of pages, which is defined by 
 their admin profile. 
 
 When the database is created (or upgraded to the latest release), the 
@@ -26,9 +26,9 @@ customize this to your needs or create new profiles that match your
 requirements.  
 
 Remember to review your admin profiles 
-as you add new functions to your admin.  For example, if you 
+as you add new pages to your admin.  For example, if you 
 install [Edit Orders](/user/orders/edit_orders/), 
-although your `Order Processing` profile can run all the standard functions 
+although your `Order Processing` profile can run all the standard pages 
 under `Admin > Customers`, they still can't run Edit Orders until you go 
 to `Admin > Admins > Edit Profiles` and check the *Edit Orders* box. 
 

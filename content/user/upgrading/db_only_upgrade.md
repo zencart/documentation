@@ -63,6 +63,7 @@ Follow the instructions to [update your database to UTF8MB4](/user/upgrading/con
 
 - Go to Admin > Tools > Template Selection and set your template to Responsive Classic (since your old template won't exist on your updated site).  
 - Visit each of the admin pages Modules > Shipping, Modules > Payment, Modules > Order Total to allow your modules to insert any missing keys.   Some modules may require re-installation to add keys. 
+- Visit Admin > Modules > Plugin Manager to see if any plugins need to be updated.  (In Zen Cart 2.2.3 and above, a message is shown at the top of the screen; for prior versions, click on each enabled plugin.)
 
 ## Plugin Updates
 {{% plugin_upgrades %}}
