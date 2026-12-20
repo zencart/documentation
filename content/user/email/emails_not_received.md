@@ -23,7 +23,7 @@ Sometimes your mail server configuration requires a particular format in order t
 Options to try include:
 
 1. Enable `Emails Must Be Sent From Known Domain` so that the "From" address is set properly
-1. Try a different Email Transport method](/user/email/email_transport_method/). 
+1. Try a different [Email Transport method](/user/email/email_transport_methods/). 
 Go to [Admin > Configuration > Email](/user/admin_pages/configuration/configuration_email/) and try them in this order: `php`, `smtp/smtpauth`, `sendmail`, `sendmail -f`. 
 1. With SMTPAuth, you must enter your password in the _SMTP Email Account Password_ field.  Has your cPanel password changed recently?  If so, you may need to update the value in this field. 
 1. Look on your hoster's control panel and see if you can add SPF and DKIM records yourself to increase your email reputation.  In cPanel, this is done using the "Email Deliverability" application.   Work with your hoster if you are unsure about this. See [SPF, DKIM and DMARC](/user/email/advanced_email_troubleshooting/#11-spf-dkim-and-dmarc) for more details. 
