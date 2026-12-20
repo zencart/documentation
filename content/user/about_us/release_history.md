@@ -29,19 +29,21 @@ Full releases contain more feature content and file changes, and may modify the 
 --- 
 This is the release history of the Zen Cart product.
 
+12/20/2026 - v2.2.3 [Release Notes for 2.2](/release/whatsnew_2.2.0.html)
+
 04/04/2026 - v2.2.2
 
-03/26/2026 - v2.2.1
+03/26/2026 - v2.2.1 [Release Notes for 2.2](/release/whatsnew_2.0.0.html)
 
-11/23/2024 - v2.1.0 
+11/23/2024 - v2.1.0 [Release Notes for 2.1](/release/whatsnew_2.1.0.html)
 
 05/19/2024 - v2.0.1 
 
-04/07/2024 - v2.0.0 [Release Notes](/release/whatsnew_2.0.0.html)
+04/07/2024 - v2.0.0 [Release Notes for 2.0](/release/whatsnew_2.0.0.html)
 
 03/18/2023 - v1.5.8a 
 
-10/16/2022 - v1.5.8 [Release Notes](/release/whatsnew_1.5.8.html)
+10/16/2022 - v1.5.8 [Release Notes for 1.5.8](/release/whatsnew_1.5.8.html)
 
 02/27/2022 - v1.5.7d
 
@@ -51,7 +53,7 @@ This is the release history of the Zen Cart product.
 
 10/30/2020 - v1.5.7a 
 
-06/23/2020 - v1.5.7 [Release Notes](https://www.zen-cart.com/docs/whatsnew_1.5.7.html)
+06/23/2020 - v1.5.7 [Release Notes for 1.5.7](https://www.zen-cart.com/docs/whatsnew_1.5.7.html)
 
 07/16/2019 - v1.5.6c
 
@@ -59,7 +61,7 @@ This is the release history of the Zen Cart product.
 
 01/04/2019 - v1.5.6a
 
-12/10/2018 - v1.5.6 [Release Notes](https://www.zen-cart.com/docs/whatsnew_1.5.6.html)
+12/10/2018 - v1.5.6 [Release Notes for 1.5.6](https://www.zen-cart.com/docs/whatsnew_1.5.6.html)
 
 
 <!-- show prior two versions then put everything else below here --> 
