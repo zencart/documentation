@@ -116,7 +116,7 @@ The following free tools are valuable in assessing the accessibility of a websit
 
 ### Accessibility Widgets 
 
-[Accessibility Widgets](/user/accessibility/tools/widgets/), like the one on this site in the lower right corner, are a popular aid to accessibility.  If you'd like to get a widget for your site, you may purchase one from a [Zen Cart Certified hosting partner](https://ada4zencart.com/index.php?main_page=index&referrer=C4ADA_11659651175).
+[Accessibility Widgets](/user/accessibility/tools/widgets/), like the one on this site in the lower right corner, are a popular aid to accessibility.  If you'd like to get a widget for your site, you may purchase one from a Zen Cart Certified hosting partner.
 
 ### Other Useful Tools
 
