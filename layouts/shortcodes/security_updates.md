@@ -3,6 +3,7 @@
 Zen Cart will create a security patch in the event that a vulnerability is found and fixed. 
 
 ### Patches for recent versions of Zen Cart
+*   [Zen Cart 2.2.3, 2.1.1 and 2.0.2](https://www.zen-cart.com/threads/207577)
 *   [POSM 5.0.0-6.1.1 (November 2026)](https://www.zen-cart.com/threads/207507)
 
 ### Patches for older versions of Zen Cart 
