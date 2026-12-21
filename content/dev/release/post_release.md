@@ -23,7 +23,7 @@ Steps:
 - Plugins > Zen Cart Versions
 - Click "New Zen Cart Version" at the top right. 
 
-The new version will automatically be added as a checkbox to the plugin version list. 
+The new version will automatically be added to the version list. 
 
 (Note that this is not required for patch releases.)
 
@@ -62,7 +62,7 @@ The new version will automatically be added as a checkbox to the plugin version 
 
 A day or two after the build has been released when you're confident that all is well: 
 
-- Message all developers who have merge privileges using the Skype Dev Chat channel, and then unlock the branch you are building.  Go to [the branches page](https://github.com/zencart/zencart/settings/branches) and de-activate the branch protection rule you created earlier (uncheck the "PR required" checkbox for the rule).  Note that this can be done much sooner for a pre-release. 
+- Message all developers who have merge privileges using Slack, and then unlock the branch you are building.  Go to [the branches page](https://github.com/zencart/zencart/settings/branches) and de-activate the branch protection rule you created earlier (uncheck the "PR required" checkbox for the rule).  Note that this can be done much sooner for a pre-release. 
 
 - Take some time to review the What's New and Changed Files documents in the [release folder](/release) to be sure they are complete. 
 
