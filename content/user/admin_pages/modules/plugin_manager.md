@@ -26,3 +26,7 @@ Prior to version 2.2.0, the plugin manager sorted modules alphabetically.
 
 ![Plugin Manager in Zen Cart 1.5.7-2.1.0](/images/plugin_manager_158.png)
 
+In version 2.2.3 and above, the plugin manager lets you know that updates are available. 
+
+
+![Plugin Manager showing updates available](/images/plugin_mgr_updates.png)
