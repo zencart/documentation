@@ -6,3 +6,4 @@ tech-doc-hugo
 .devilbox
 *.iml
 dev-*.*
+CLAUDE.local.md
