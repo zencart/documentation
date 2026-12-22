@@ -35,7 +35,7 @@ This can be found in the setting <em>Admin > Configuration > Layout Settings</em
   <div class="modal-dialog">
     <div class="modal-content">
         <div class="modal-body">
-            <img src="/images/sidebox_banner_box2.png" class="img-responsive">
+            <img alt="banner_box2 Sidebox" src="/images/sidebox_banner_box2.png" class="img-responsive">
         </div>
     </div>
   </div>
@@ -45,7 +45,7 @@ This can be found in the setting <em>Admin > Configuration > Layout Settings</em
   <div class="modal-dialog">
     <div class="modal-content">
         <div class="modal-body">
-            <img src="/images/sidebox_banner_box_all.png" class="img-responsive">
+            <img alt="banner_box_all Sidebox" src="/images/sidebox_banner_box_all.png" class="img-responsive">
         </div>
     </div>
   </div>
@@ -90,7 +90,7 @@ This can be found in the setting <em>Admin > Configuration > Layout Settings</em
   <div class="modal-dialog">
     <div class="modal-content">
         <div class="modal-body">
-            <img src="/images/sidebox_documents_categories.png" class="img-responsive">
+            <img alt="documents categories Sidebox" src="/images/sidebox_documents_categories.png" class="img-responsive">
         </div>
     </div>
   </div>
@@ -198,7 +198,7 @@ You may also [add links to the information sidebox](/user/sideboxes/add_link_inf
   <div class="modal-dialog">
     <div class="modal-content">
         <div class="modal-body">
-            <img src="/images/sidebox_manufacturers_info.png" class="img-responsive">
+            <img alt="manufacturers_info Sidebox" src="/images/sidebox_manufacturers_info.png" class="img-responsive">
         </div>
     </div>
   </div>
@@ -283,7 +283,7 @@ The <strong>specials</strong> and <strong>featured_products</strong> sideboxes w
   <div class="modal-dialog">
     <div class="modal-content">
         <div class="modal-body">
-            <img src="/images/sidebox_write_review.png" class="img-responsive">
+            <img alt="review sidebox" src="/images/sidebox_write_review.png" class="img-responsive">
         </div>
     </div>
   </div>
@@ -311,7 +311,7 @@ A second search sidebox, the <strong>search_header</strong> sidebox, is designed
   <div class="modal-dialog">
     <div class="modal-content">
         <div class="modal-body">
-            <img src="/images/sidebox_search_header.png" class="img-responsive">
+            <img alt="search_header sidebox" src="/images/sidebox_search_header.png" class="img-responsive">
         </div>
     </div>
   </div>

@@ -13,7 +13,7 @@ category: release
 
 (Note that some steps will not be required for patch releases or pre-releases.)
 
-<img src="/images/forum_version_selection_new.png"> 
+<img alt="Compatible Zen Cart Versions selection list" src="/images/forum_version_selection_new.png"> 
 <br><br>
 
 Steps: 

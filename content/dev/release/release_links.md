@@ -25,7 +25,7 @@ The actual content that manages the release information looks like
 
 <div class="vbcms_content" style="width:100%;">
     <div class="my_right_box"  style="width:33%;text-align:center;float:right;">
-      <img src="/images/styles/zencart/style/ZC-in-the-box.jpg">
+      <img alt="software in a box" src="/images/styles/zencart/style/ZC-in-the-box.jpg">
 <div style="font-size:14px;margin-bottom:20px"><a href="https://www.zen-cart.com/showthread.php?228675-Zen-Cart-v1-5-7d-released!!">v1.5.7d Release Announcement</a></div>
 <a target="_blank" href="https://github.com/zencart/zencart/archive/refs/tags/v1.5.7d.zip" style="display:block">
 <div class="dlButton"><p class="verBubble"><span class="verNum">v1.5.7d</span></p> Download Zip File</div>
