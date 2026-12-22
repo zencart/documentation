@@ -15,6 +15,8 @@ See [PHP version additions and deprecations](/dev/php/php_version_deprecations/)
 
 The following guidance is available for upgraders from PHP.net: 
 
+- [Migrating from PHP 8.5.x to PHP 8.6.x](https://www.php.net/manual/en/migration86.php)
+- [Migrating from PHP 8.4.x to PHP 8.5.x](https://www.php.net/manual/en/migration85.php)
 - [Migrating from PHP 8.3.x to PHP 8.4.x](https://www.php.net/manual/en/migration84.php)
 - [Migrating from PHP 8.2.x to PHP 8.3.x](https://www.php.net/manual/en/migration83.php)
 - [Migrating from PHP 8.1.x to PHP 8.2.x](https://www.php.net/manual/en/migration82.php)

@@ -28,5 +28,5 @@ Useful references:
 - Make an effort to reach out to the original author to be sure the work has been abandoned.  It could be that the author just doesn't think more work is needed.
 - Familiarize yourself with the [rules for plugins](/dev/plugins/rules/).
 - Follow the [migration guides](/dev/plugins/php_updating/) to bring the plugin up to the current level of PHP.
-- Whereever possible, try to use the [Observer/Notifier](/dev/architecture/notifiers/) system, rather than changing core files.  See the other [tips for plugin authors](/dev/plugins/tips/) as well.  
+- Wherever possible, try to use the [Observer/Notifier](/dev/architecture/notifiers/) system, rather than changing core files.  See the other [tips for plugin authors](/dev/plugins/tips/) as well.  
 - When you have completed your work, submit the update as a new version to the Plugin Library. 
