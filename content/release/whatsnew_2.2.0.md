@@ -88,6 +88,7 @@ The improvements in v2.2.4 include the following:
 - Installer: Fix issue in `zc_install` in 2.2.3.
 - Installer: Permit `zc_install` to run under PHP 8.6. 
 - Storefront: Fix Specials link in Categories sidebox.
+- Storefront: Display default payment method in Responsive Classic template if empty.
 
 ## 2.2.3
 The improvements in v2.2.3 include the following.  The changes which are most notable are bolded.
