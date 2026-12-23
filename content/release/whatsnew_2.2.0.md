@@ -80,6 +80,15 @@ If you're doing an upgrade from a pre-1.5.8 Zen Cart version and are worried abo
 
 For developers with language skills who would like to build a new translation, [developer information on Array based language files](/dev/languages/158_language_files/) is provided.
 
+## 2.2.4
+**Please note: 2.2.4 has not been released yet**
+
+v2.2.4 is a small release intended to fix issues which were discovered in 2.2.3.  
+The improvements in v2.2.4 include the following:
+- Installer: Fix issue in `zc_install` in 2.2.3.
+- Installer: Permit `zc_install` to run under PHP 8.6. 
+- Storefront: Fix Specials link in Categories sidebox.
+
 ## 2.2.3
 The improvements in v2.2.3 include the following.  The changes which are most notable are bolded.
 
