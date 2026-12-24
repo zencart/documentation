@@ -27,7 +27,7 @@ PHP 8.2 introduces a new restriction which deprecates the use of dynamic propert
 
 This means in a class, you can no longer do something like 
 
-```
+```php
    class Foo extends base 
    {
       function __construct() {
@@ -47,7 +47,7 @@ There are two ways to fix this:
 
 For the example above, it would be 
 
-```
+```php
    class Foo extends base 
    {
       public $enabled = false; 
@@ -59,7 +59,7 @@ For the example above, it would be
 
 - Change your class to explictly allow dynamic properties.  You can see an example of this in `admin/includes/classes/object_info.php` - the class declaration is preceded by 
 
-```
+```php
 #[AllowDynamicProperties]
 ```
 
@@ -73,7 +73,7 @@ For core modules in admin, the `objectInfo` class has been extended to explicitl
 
 Plugin developers using custom tables may extend `objectInfo` to add properties, or rely on `objectInfo`'s opt-in to dynamic properties .  The former technique is shown in the following example from [Email Archive Manager](https://www.zen-cart.com/downloads.php?do=file&id=101): 
 
-```
+```php
   class eam_objectInfo extends objectInfo {
      public 
         $archive_id, 
@@ -90,13 +90,13 @@ Plugin developers using custom tables may extend `objectInfo` to add properties,
 
 Then, in the code body, instead of  
 
-```
+```php
 $email = new objectInfo($email_sql->fields);
 ``` 
 
 use 
 
-```
+```php
 $email = new eam_objectInfo($email_sql->fields);
 ```
 
@@ -105,30 +105,30 @@ $email = new eam_objectInfo($email_sql->fields);
 PHP 8.1 has deprecated `strftime`.  Change calls to use the new `zcDate` class.
 
 Before:
-```
+```php
    echo strftime('%B');
 ```
 
 Now:
-```
+```php
    echo $zcDate->output('%B'); 
 ```
 
 Or if more arguments are used, the change is: 
 
 Before: 
-```
+```php
     $retVal = strftime(DATE_FORMAT_LONG, mktime($hour, $minute, $second, $month, $day, $year));
 ```
 
 Now:
-```
+```php
     $retVal = $zcDate->output(DATE_FORMAT_LONG, mktime($hour, $minute, $second, $month, $day, $year));
 ```
 
 
 NB. To use inside a function or another class you will need to add 
-```
+```php
    global $zcDate;
 ```
 before you use `zcDate` for the first time.
@@ -143,13 +143,13 @@ If you get an error like
 
 You would change 
 
-```
+```php
 htmlspecialchars($cInfo->street_address, ENT_COMPAT, CHARSET, true),
 ```
 
 to 
 
-```
+```php
 htmlspecialchars($cInfo->street_address ?? '', ENT_COMPAT, CHARSET, true),
 ```
 
@@ -163,7 +163,7 @@ PHP Fatal error: Uncaught Error: Cannot access private property queryFactory::$c
 ```
 
 This line is 
-```
+```php
  $this->statisticModuleQueries = $db->count_queries;
 ```
 
@@ -171,22 +171,22 @@ There are a couple of options:
 
 - It may be appropriate to make the property public.  To do this, you would change `query_factory.php` from: 
 
-```
+```php
 private $count_queries = 0;
 ```
 to
-```
+```php
 public $count_queries = 0;
 ```
 
 - It may be appropriate to add a getter instead. Since `query_factory.php` is a core file, this is the better approach.  Change 
 
-```
+```php
  $this->statisticModuleQueries = $db->count_queries;
 ```
 to
 
-```
+```php
  $this->statisticModuleQueries = $db->queryCount(); 
 ```
 

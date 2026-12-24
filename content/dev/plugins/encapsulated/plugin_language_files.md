@@ -16,7 +16,7 @@ pre-requisites fail will need to be defined.  In these cases the plugin system a
 
 **NOTE** These files use `define()` statements. The array-based language-file format is not supported here.
 
-The main custom language file would reside in the `[plugin version directory]/languages/[language name]/main.php` file.
+The main custom language file would reside in the `[plugin version directory]/Installer/languages/[language name]/main.php` file. It is loaded automatically before an install, upgrade or uninstall runs, in the admin user's current language. If that language has no `main.php`, the `english` one is loaded instead.
 
 e.g.
 
@@ -35,10 +35,6 @@ e.g.
                         - `main.php`
 
 
-If the plugin needs more customization and wants to split off other language defines into separate files it can also load the language files separately. A helper method in the installer class can be used to do this.
-
-e.g.
-
-    $this->loadInstallerLanguageFile('myFile.php');
+Only `main.php` is loaded automatically. To split installer defines into more files, `require_once` them from `main.php`, or from your `ScriptedInstaller` (using `$this->pluginDir . '/Installer/languages/...'`). The `loadInstallerLanguageFile()` method belongs to the core installer and cannot be called from a `ScriptedInstaller`.
 
 Remember, we are talking here about language defines that are *only used during installation*. Loading of language files needed by the plugin itself are handled differently.

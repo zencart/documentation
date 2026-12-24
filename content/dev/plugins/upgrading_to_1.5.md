@@ -28,6 +28,6 @@ tags and must use POSTs for all CRUD actions, leaving GETs for only filter-relat
 
 As an recommended next step, follow the guide [Converting an older plugin](/dev/plugins/encapsulated/converting/) to use the new encapsulated plugin manager.  
 
-## Upgrading for PHP8+/Zen Cart 1.5.8+
+## Upgrading for PHP8+/Zen Cart 1.5.8+ or 2.x+
 
-Please see [Upgrading plugins to work with PHP8+/1.5.8+](https://docs.zen-cart.com/dev/plugins/upgrading_to_158/).
+Please see [Upgrading plugins to work with PHP8+/1.5.8+](/dev/plugins/upgrading_to_158/).

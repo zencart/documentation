@@ -6,7 +6,7 @@ weight: 20
 ---
 
 ## Avoid modifying core files 
-Whereever possible, try to use the [Observer/Notifier](/dev/architecture/notifiers/) system, rather than changing core files.  
+Wherever possible, try to use the [Observer/Notifier](/dev/architecture/notifiers/) system, rather than changing core files.  
 
 ## Exclude undeployable files
 If you have something like (for example) a `test` directory that is not intended for deployment, use the `export-ignore` statement in your `.gitattributes` file so it's not part of your submission. 
@@ -22,7 +22,9 @@ Other variations for specific use in either admin or catalog might check whether
 
 ## Encapsulation
 
-If it is possible to create your plugin as an [encapsulated plugin](/dev/plugins/encapsulated/), please consider doing so.  Encapsulated plugins are easier for end-users to install (less copying various files to various subdirectories). 
+ENCAPSULATED PLUGINS ARE THE PREFERRED METHOD.
+
+If it is possible to create your plugin as an [encapsulated plugin](/dev/plugins/encapsulated/), please go that route.  Encapsulated plugins are easier for end-users to install (less copying various files to various subdirectories), and make it much easier to upgrade to newer Zen Cart versions.
 
 
 
@@ -42,7 +44,9 @@ and then
 Some of the commonly-overlooked override capabilities are listed here:
 
 ### database_tables.php & filenames.php
-Combine your extra details for these two files into one file, and then add it to both the storefront and the admin:
+In an [encapsulated plugin](/dev/plugins/encapsulated/), since Zen Cart v2.2.0 you can put `database_tables.php` and `filenames.php` in the root of the plugin's version directory, and they load on both the storefront and the admin. See [Directory Structure](/dev/plugins/encapsulated/directory_structure/).
+
+If you're not building an encapsulated plugin, combine your extra details for these two files into one file, and then add that file to both the storefront and the admin:
 
 `includes/extra_datafiles/my-contribution-name_datafiles.php`
 
@@ -80,7 +84,7 @@ Use `plugin_version_check_for_updates` to call the Zen Cart plugin server so tha
 
 NOTE: This should only be done when `IS_ADMIN_FLAG` is `true`. Under normal circumstances you never want to check version status on Catalog-side pages/operations.
 
-```
+```php
 $new_version_details = plugin_version_check_for_updates(self::USPS_ZEN_CART_PLUGIN_ID, self::USPS_CURRENT_VERSION);
 if ($new_version_details !== false) {
     $this->title .= '<span class="alert">' . ' - NOTE: A NEW VERSION OF THIS PLUGIN IS AVAILABLE. <a href="' . $new_version_details['link'] . '" target="_blank">[Details]</a>' . '</span>';
@@ -91,13 +95,13 @@ You can also provide a configuration flag for your plugin to disable these check
 
 If you want to do this, look at the example in [Colorbox for Zen Cart](https://www.zen-cart.com/downloads.php?do=file&id=1322). Search for `this_plugin_version_check_for_updates`. 
 
-Ensure that you respect the flag `ENABLE_PLUGIN_VERSION_CHECKING` - see [How do I disable plugin version checking?](/user/plugins/version_check).
+`plugin_version_check_for_updates()` respects the store's `ENABLE_PLUGIN_VERSION_CHECKING` setting itself, returning `false` when checking is turned off; see [How do I disable plugin version checking?](/user/plugins/version_check). It also returns `false` when the newer version listed in the Plugins Library doesn't include the store's Zen Cart version among its supported versions, so a store is only told about an update it can use.
 
 ## Database change checks 
 
 - Ensure your schema is correct.  See `tableCheckup` in `includes/modules/payment/paypal.php` for an example of how to do this.  You can also read more about the [sniffer object](/dev/database/database_querying/#sniffer-object) that does the required work. 
 
-```
+```php
 $fieldOkay1 = (method_exists($sniffer, 'field_type')) ? $sniffer->field_type(TABLE_PAYPAL, 'txn_id', 'varchar(20)', true) : -1;
  ... 
 
@@ -109,7 +113,7 @@ if ($fieldOkay1 !== true) {
 
 - Ensure all required database entries are present in the configuration table.  Insert them if they are not.  See `keys` function in `includes/modules/payment/authorizenet.php`.
 
-```
+```php
 if (!defined('MODULE_PAYMENT_AUTHORIZENET_CURRENCY')) {
   $db->Execute("INSERT INTO " . TABLE_CONFIGURATION . " (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, set_function, date_added) VALUES ('Currency Supported', 'MODULE_PAYMENT_AUTHORIZENET_CURRENCY', 'USD', 'Which currency is your Authnet Gateway Account configured to accept?<br>(Purchases in any other currency will be pre-converted to this currency before submission using the exchange rates in your store admin.)', '6', '0', 'zen_cfg_select_option(array(\'USD\', \'CAD\', \'GBP\', \'EUR\', \'AUD\', \'NZD\'), ', now())");
 }
@@ -124,17 +128,9 @@ If your plugin is an admin page, remember that some storeowners may want non-sup
 
 ## Checking Zen Cart version
 
-Your plugin may need to do something different depending on the Zen Cart version. Use the `PROJECT_VERSION_` settings in `includes/version.php` for this.  As an example, this checks for a Zen Cart version of 1.5.7 or higher: 
+Your plugin may need to do something different depending on the Zen Cart version. See [Checking Zen Cart Version in a Plugin](/dev/plugins/version/), which uses `zen_get_zcversion()` with `version_compare()`.
 
-```
-if ((PROJECT_VERSION_MAJOR . '.' . PROJECT_VERSION_MINOR) >= '1.5.7') {
-```
-
-For Zen Cart 1.5.7 and later, there is a helper function that you can use to simplify your code:
-
-```php
-if (zen_get_zcversion() >= '1.5.7') {}
-```
+To stop an encapsulated plugin from being installed on a Zen Cart version that's too old, see [Compatibility](/dev/plugins/rules/#compatibility) in the plugin rules.
 
 
 

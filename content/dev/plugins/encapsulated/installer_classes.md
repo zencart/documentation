@@ -17,7 +17,7 @@ For example a plugin may need to check some pre-requisites before allowing insta
 
 In these cases the plugin can define its own installer class that extends the base installer.
 
-The class must be named `ScriptedInstaller.php` and be placed in the `Installer` directory.
+The class must be named `ScriptedInstaller`, in a file named `ScriptedInstaller.php` in the `Installer` directory.
 
 e.g.
 
@@ -31,37 +31,49 @@ e.g.
 
                 - `ScriptedInstaller.php`
 
-The skeleton of this class should look like :
+The skeleton of this class should look like:
 
-    <?php
-    use Zencart\PluginSupport\ScriptedInstaller as ScriptedInstallBase;
+```php
+<?php
+use Zencart\PluginSupport\ScriptedInstaller as ScriptedInstallBase;
 
-    class ScriptedInstaller extends ScriptedInstallBase
-    { 
-        /**
-         * @return bool
-         */
-        protected function executeInstall()
-        {
-            return true;
-        }
-    
-        /**
-         * @return bool
-         */
-        protected function executeUninstall()
-        {
-            return true;
-        }
-    
-        /**
-         * @return bool
-         */
-        protected function executeUpgrade($oldVersion)
-        {
-            return true;
-        }
+class ScriptedInstaller extends ScriptedInstallBase
+{
+    /**
+     * @return bool
+     */
+    protected function executeInstall()
+    {
+        return true;
     }
+
+    /**
+     * @return bool
+     */
+    protected function executeUninstall()
+    {
+        return true;
+    }
+
+    /**
+     * @return bool
+     */
+    protected function executeUpgrade($oldVersion)
+    {
+        return true;
+    }
+}
+```
+
+Each method is optional; any you leave out does nothing.
+
+### When each method runs
+
+- **Install:** The normal expected flow is to run `executeInstall()`. But, for legacy reasons, if an `Installer/install.sql` file is present, it runs first, then `executeInstall()` is called. If `install.sql` reports an error, `executeInstall()` is not run.
+- **Upgrade:** only `executeUpgrade($oldVersion)` runs. SQL files are not used for upgrades.
+- **Uninstall:** the plugin is marked as not-installed first. Then `Installer/uninstall.sql` runs, if present, and then `executeUninstall()`. If `uninstall.sql` reports an error, `executeUninstall()` is not run.
+
+Since Zen Cart v2.2.0, core also tidies up after a plugin that has a `ScriptedInstaller` (this runs as part of that class, so a plugin without one gets none of it): an uninstall removes any of the plugin's sideboxes from the `layout_boxes` table and refreshes the list of installed payment, shipping and order-total modules, and an upgrade updates the plugin version recorded for the plugin's sideboxes.
 
 ### Important Notes for coding in the context of a `ScriptedInstaller` class
 
@@ -89,8 +101,10 @@ The skeleton of this class should look like :
 #### Handling Errors
 - ERROR messages may be triggered via `$this->errorContainer->addError(0, 'message to log', false, 'message to show to user');`
 - If errors are added to `errorContainer`, then no matter how much progress was done, the errors will be displayed in the messageStack and the plugin version will NOT be marked as installed/upgraded.
-- It is best to `return false;` immediately after you trigger an error so that no further processing is done; else it will keep going and more errors will be collected.
-- When returning from `executeInstall()`, `executeUninstall()`, and `executeUpgrade()`, returning `false` or triggering an error will abort and not mark it installed. If no errors are set and `true` is returned, the plugin will be marked as installed (or if upgrading, the new version will be set as the active one).
+- An error is what stops the install or upgrade. The value returned from `executeInstall()` or `executeUpgrade()` is not checked, so returning `false` without adding an error still marks the plugin installed (or, when upgrading, makes the new version the active one). Since Zen Cart v3.0.0, returning `false` also aborts.
+- So add an error, then `return false;` immediately, so that no further processing is done; otherwise it will keep going and more errors will be collected.
+- An uninstall cannot be stopped this way: the plugin is already marked as not installed before `executeUninstall()` runs. An error there is displayed, but the plugin stays uninstalled.
+- `$this->executeInstallerSql()`, `executeInstallerSelectQuery()` and `executeInstallerDbPerform()` add an error for you when a query fails.
 
 #### Building Upgrades From Prior Versions
 When building upgrades in `ScriptedInstaller` remember:
@@ -101,8 +115,8 @@ When building upgrades in `ScriptedInstaller` remember:
 
 #### Informational Properties
 A few properties exist to assist:
-- `$this->pluginDir` refers to the parent directory of the version you're currently working in.
-- `$this->pluginKey` is the name of the plugin's database key identifier.
+- `$this->pluginDir` is the server filesystem path of the plugin version directory being installed (it ends in `zc_plugins/rewardPoints/v1.0.0`). It can be used to build paths for `require` and file checks, but should never be output to a browser.
+- `$this->pluginKey` is the plugin's unique key, which is its directory name under `zc_plugins`.
 - `$this->version` is the version you're currently "in".
 - `$this->oldVersion`, which is only available when upgrading (otherwise null), indicates the version being upgraded from.
 
@@ -172,7 +186,7 @@ class ScriptedInstaller extends ScriptedInstallBase
         // NOTE: Be sure to ALSO add any database table constant defines to the admin and/or catalog extra_datafiles directory.
 
         // Add a Table:
-        if ($sniffer->table_exists(TABLE_MY_NEW_TABLE, 'some_certain_field') !== true) {
+        if ($sniffer->table_exists(TABLE_MY_NEW_TABLE) !== true) {
             $sql = "CREATE TABLE IF NOT EXISTS " . TABLE_MY_NEW_TABLE . " (
                 id INT NOT NULL auto_increment,
                 name varchar(32) default NULL,

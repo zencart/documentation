@@ -20,14 +20,16 @@ Encapsulated plugins allow you to Autoload classes based on 2 scenarios.
 **Formula for catalog:**
 - place your class in the plugin's `[version]/catalog/includes/classes/` directory
 - name the class and its filename the same (ie: `catalog/includes/classes/DrawPrettyGraph.php` should contain a class named `DrawPrettyGraph`)
-- set the `namespace`: `namespace Zencart\Plugins\Catalog\SalesGraphs;` if the plugin's name is `Sales Graphs`
+- set the `namespace`: `namespace Zencart\Plugins\Catalog\SalesGraphs;` if the plugin's directory is `zc_plugins/SalesGraphs`
 
 **Formula for admin:** (basically, change "catalog" to "admin" for directory name and namespace)
 - place your class in the plugin's `[version]/admin/includes/classes/` directory
 - name the class and its filename the same (ie: `admin/includes/classes/DrawPrettyGraph.php` should contain a class named `DrawPrettyGraph`)
-- set the `namespace`: `namespace Zencart\Plugins\Admin\SalesGraphs;` if the plugin's name is `Sales Graphs`
+- set the `namespace`: `namespace Zencart\Plugins\Admin\SalesGraphs;` if the plugin's directory is `zc_plugins/SalesGraphs`
 
-### Example, for a plugin named `Sales Graphs`:
+The last part of the namespace is the plugin's directory name under `zc_plugins`, with its first letter uppercased. It is not taken from the `pluginName` in the manifest.
+
+### Example, for a plugin in `zc_plugins/SalesGraphs`:
 #### Filename
 `zc_plugins/SalesGraphs/vX.Y/admin/includes/classes/DrawPrettyGraph.php`
 #### Contents
@@ -45,26 +47,46 @@ class DrawPrettyGraph
 ```
 #### Invoking
 now in any file you can invoke it directly:
-`$myGraph = (new ZenCart\Plugins\Admin\SalesGraphs\DrawPrettyGraph)->output();`
+`$myGraph = (new Zencart\Plugins\Admin\SalesGraphs\DrawPrettyGraph)->output();`
 
 Or if you'd like to split the namespace out separately to make lines shorter, use 2 steps:
 - At the top of whatever file you wish to use it, add a line: `use Zencart\Plugins\Admin\SalesGraphs\DrawPrettyGraph;`
 - Then call it: `$myGraph = (new DrawPrettyGraph)->output();`
 
 
-## Custom class filenames
+## Custom class filenames and other autoloaders
 
-When the filename of a class does not match the class name, we need to do a bit more work.
+When the filename of a class does not match the class name, or the plugin ships its own Composer `vendor` directory, the plugin has to register the extra autoloading itself.
 
 The best situation is to avoid using custom class filenames, and to follow the standards provided above. Your IDE/editor will also be happier in such cases as well.
 
-From the example above, if we had a class filename of `class.some_weird_class_filename.php` and the class name was `myClass`, then we would have to set up autoloading manually at tthe top of whatever file needs it. The following would need to be called after the line
-`require 'includes/application_top.php';`:
+Since Zen Cart v2.2.3, a `psr4Autoload.php` file in the root of the plugin's version directory is loaded automatically on both the storefront and admin, right after the plugin's own namespaces are registered. The autoloader is available there as `$psr4Autoloader`, and `__DIR__` is the plugin's version directory.
+
+From the example above, if we had a class filename of `class.some_weird_class_filename.php` and the class name was `myClass`:
 
 ```php
-$psr4Autoloader->setClassFile('Zencart\Plugins\Admin\SalesGraphs\myClass', $filePathPluginAdmin['SalesGraphs'] . 'class.some_weird_class_filename.php');
+<?php
+// zc_plugins/SalesGraphs/v1.0.0/psr4Autoload.php
+/** @var \Aura\Autoload\Loader $psr4Autoloader */
+$psr4Autoloader->setClassFile('Zencart\Plugins\Admin\SalesGraphs\myClass', __DIR__ . '/admin/includes/classes/class.some_weird_class_filename.php');
+```
+
+Then the class can be used anywhere:
+
+```php
 $myClass = new Zencart\Plugins\Admin\SalesGraphs\myClass();
 $myClass->output();
 ```
 
 This would output `'Look at my pretty graph!'`
+
+The same file can register another namespace, or load a bundled Composer autoloader:
+
+```php
+<?php
+$psr4Autoloader->addPrefix('Foo', __DIR__ . '/vendor/foo/foo-php/src');
+// or
+require __DIR__ . '/vendor/autoload.php';
+```
+
+On Zen Cart versions before v2.2.3, `psr4Autoload.php` is not loaded. Make the same `$psr4Autoloader->setClassFile()` call in the file that needs the class, after `application_top.php` has run, building the path from `DIR_FS_CATALOG . 'zc_plugins/SalesGraphs/'` and the plugin version.
