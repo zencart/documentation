@@ -30,7 +30,7 @@ The two tools work together: `robots.txt` keeps crawlers from spending your serv
 
 ## Creating your robots.txt
 
-1. Find `robots_example.txt` in the top folder of your Zen Cart files. Use the one from the newest Zen Cart release: the example was completely rewritten for v2.3.0, and the one in older versions contains only a single rule. The current file is always available [on GitHub](https://github.com/zencart/zencart/blob/master/robots_example.txt).
+1. Find `robots_example.txt` in the top folder of your Zen Cart files. Use the one from the newest Zen Cart release: the example was completely rewritten in v2.2.3, and the one in older versions contains only a single rule. The current file is always available [on GitHub](https://github.com/zencart/zencart/blob/master/robots_example.txt).
 2. Copy it and name the copy `robots.txt` (all lower case). Edit it with a [plain text editor](/user/first_steps/useful_tools/#php-html-and-text-editors), not a word processor.
 3. Make the two edits described below (subfolder and sitemap), if they apply to you.
 4. Upload it to your **webroot** (`public_html`, `httpdocs` or similar), so that it is reachable at `https://YOURSITE.com/robots.txt`.
@@ -95,7 +95,7 @@ A few things about how `robots.txt` works cause most of the mistakes:
 - **A crawler obeys only one group**, the one that names it most specifically. Rules under `User-agent: *` are ignored by any crawler that has its own group. If you add a rule that should apply to everyone, add it to every group.
 - **Keep the `User-agent:` lines of a group together.** A group ends at its first rule. If you insert a `Disallow:` in the middle of a list of `User-agent:` lines, every crawler below it ends up in a group with no rules, which means "allow everything".
 - **`Disallow: /*xyz=` matches text, not a parameter.** Every Zen Cart URL contains `main_page=`, so a rule of `Disallow: /*page=` blocks **your entire site**. This is why the example writes its pagination rule as `/*&page=`. Test any rule you add against an ordinary product URL.
-- **`Crawl-delay` is not honoured by everyone.** Google ignores it; use Google Search Console to slow Googlebot. Bing and several AI crawlers do honour it.
+- **`Crawl-delay` is not honoured by everyone.** Google ignores it, and Search Console no longer has a crawl-rate setting. Googlebot slows down by itself when your server answers slowly or returns `503` or `429` responses. Bing and several AI crawlers do honour `Crawl-delay`.
 - **Don't block your images, CSS or JavaScript.** Search engines need them to see your pages the way customers do, and product photos bring in image-search traffic.
 - **Plugins that add pages or change URLs.** If a plugin gives the cart, login, checkout or search pages different addresses, or adds new sorting or filtering parameters, add matching rules. Plugin pages that should stay out of search results also belong in `ROBOTS_PAGES_TO_SKIP`.
 
@@ -116,4 +116,4 @@ Crawlers keep a copy of `robots.txt` and re-read it about once a day, so changes
 - **When you install a plugin** that adds pages, filters or a sitemap.
 - **A couple of times a year regardless.** New AI crawlers appear constantly. The example file links to a community-maintained list of them.
 
-If `robots.txt` exists but the server returns an error when it is requested, crawlers are expected to treat the whole site as off limits until it works again. A missing file means the opposite: everything may be crawled. After any server or hosting change, confirm that the file still loads.
+If the server returns a server error (a `5xx` status) when `robots.txt` is requested, crawlers are expected to treat the whole site as off limits until it works again. A missing file means the opposite: everything may be crawled. So does any other "not available" response, such as `403 Forbidden` from a host that blocks `.txt` files, so your rules are ignored as if the file weren't there. After any server or hosting change, confirm that the file still loads.

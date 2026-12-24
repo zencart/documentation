@@ -191,7 +191,7 @@ Also read the plugin's upgrade documentation to note whether it says that some "
 
 - Rebuild your `robots.txt`. This file is **not** part of the Zen Cart fileset, so it will not show up in your file comparisons and nothing in the upgrade will create or update it. What Zen Cart ships is `robots_example.txt`, which does nothing until you make a `robots.txt` from it.
 
-  - Download the `robots.txt` from your live site's webroot (if there is one) and compare it with the `robots_example.txt` in `new_store`. The example changes between releases; the v2.3.0 version is a complete rewrite that adds rules for AI crawlers and for duplicate listing URLs.
+  - Download the `robots.txt` from your live site's webroot (if there is one) and compare it with the `robots_example.txt` in `new_store`. The example changes between releases; the v2.2.3 version is a complete rewrite that adds rules for AI crawlers and for duplicate listing URLs.
   - Start from the new example and carry over anything of your own that still applies, such as your `Sitemap:` line.
   - Drop old rules that do harm: any line naming your admin folder or another private folder, any `Disallow` for your images, CSS or JavaScript, and `Disallow: /*page=`, which blocks every page of a Zen Cart store.
   - If your live site has no `robots.txt` at all, now is the time to create one.
