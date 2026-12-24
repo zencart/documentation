@@ -2,6 +2,7 @@
 """Check the deployed site's important HTML, Markdown and discovery outputs."""
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 from xml.etree import ElementTree
@@ -29,6 +30,41 @@ def check_robots(page, directive, path):
     assert robots == [directive], f"Unexpected robots directives in {path}: {robots}"
 
 
+class HeadLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.in_head = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "head":
+            self.in_head = True
+        elif self.in_head and tag == "link":
+            self.links.append(dict(attrs))
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+
+
+def check_font_loading(path):
+    parser = HeadLinks()
+    parser.feed(read(path))
+    links = parser.links
+    font_url = "https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i&display=swap"
+    font_stylesheets = [link for link in links if link.get("href", "").startswith("https://fonts.googleapis.com/css?")]
+    assert len(font_stylesheets) == 1 and font_stylesheets[0].get("href") == font_url, f"Unexpected font stylesheet in {path}"
+    assert font_stylesheets[0].get("rel") == "stylesheet" and "crossorigin" not in font_stylesheets[0], f"Unexpected font stylesheet mode in {path}"
+    for origin, cors in (("https://fonts.googleapis.com", False), ("https://fonts.gstatic.com", True), ("https://cdn.jsdelivr.net", False)):
+        hints = [link for link in links if link.get("rel") == "preconnect" and link.get("href") == origin]
+        assert len(hints) == 1 and ("crossorigin" in hints[0]) == cors, f"Unexpected preconnect for {origin} in {path}"
+    main = [link for link in links if link.get("rel") == "stylesheet" and re.search(r"/scss/main(?:\.min\.[^.]+)?\.css$", urlparse(link.get("href", "")).path)]
+    assert len(main) == 1, f"Unexpected main stylesheet in {path}"
+    css = read(unquote(urlparse(main[0]["href"]).path).lstrip("/"))
+    assert "fonts.googleapis.com" not in css, "Main stylesheet still imports Google Fonts"
+    assert re.search(r'--bs-font-sans-serif:\s*["\']Open Sans["\']', css), "Open Sans is absent from the font stack"
+
+
 index = contains("llms.txt", "/user/index.md", "/dev/index.md", "/release/index.md")
 links = re.findall(r"\]\((https://docs\.zen-cart\.com/[^)]*)\)", index)
 assert len(links) > 20, "The agent index has too few section links"
@@ -41,6 +77,8 @@ for link in links:
 html = contains("dev/testing/index.html", 'type="text/markdown"', 'rel="describedby"', "v3.x (master)", "v2.x")
 assert 'class="td-view-markdown"' not in html, "Markdown link should not displace the page title"
 assert "docsearch" in html.lower(), "Algolia search is absent"
+for path in ("index.html", "user/index.html", "dev/testing/index.html"):
+    check_font_loading(path)
 testing = contains("dev/testing/index.md", "v3.x (master)", "v2.x", "```bash", "composer install", "End of v3.x (master) content.")
 assert "&lt;p&gt;" not in testing, "Tab content was escaped as HTML"
 contains("dev/plugins/help/index.md", "Technical")
