@@ -291,7 +291,7 @@ Replace with:
 
 Add result to file created above.
 
-*Note*: `System Inspection` plugin do not have any extra admin menu to translate.
+*Note*: The `System Inspection` plugin does not have any extra entries to translate.
 
 #### Non-encapsulated plugins admin menus and submenus:
 

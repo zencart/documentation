@@ -74,8 +74,12 @@ Follow the instructions to [update your database to UTF8MB4](/user/upgrading/con
 - Copy in any new images you created from your live site's `email` folder to the test site's `email` folder.
 
 
-### Customization
+### Language files 
 - Customize only the critical language files. See [Basic 158+ Language Customizations](/user/languages/basic_158_language_customizations/).
+
+### Old Plugins
+Running the [System Inspection](/user/upgrading/system_inspection/) plugin will show you the changes you made 
+to your old live site which modified the database. 
 
 ### Testing 
 - Create a test order, take it all the way through to checkout success, then view the order in your test admin.  Make sure everything is working as expected.
