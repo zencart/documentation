@@ -10,6 +10,20 @@ pre > code {
  white-space: pre-wrap !important; 
 }
 
+/* The commit link is embedded in muted text and needs a non-color cue. */
+.td-lastmod-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+/* Dark-mode link and body text cannot be distinguished by contrast alone. */
+[data-bs-theme="dark"] .td-content a:not(.btn):not(.nav-link):not(.td-heading-self-link) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
 /* Match the production background for inline code in light mode. */
 :root:not([data-bs-theme="dark"]) .td-content {
   p code,

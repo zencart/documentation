@@ -2,7 +2,7 @@
 {{- $lastmod := .Lastmod -}}
 {{- $git := .GitInfo -}}
 {{- if and $lastmod (not $lastmod.IsZero) -}}
-{{ T "post_last_mod"}} {{ $lastmod.Format $timeFormat }}{{ with $git }} by {{ .AuthorName }} <a href="{{ $.Site.Params.github_repo }}/commit/{{ .Hash }}">({{ .AbbreviatedHash }})</a>.{{ end }}
+{{ T "post_last_mod"}} {{ $lastmod.Format $timeFormat }}{{ with $git }} by {{ .AuthorName }} <a class="td-lastmod-link" href="{{ $.Site.Params.github_repo }}/commit/{{ .Hash }}">({{ .AbbreviatedHash }})</a>.{{ end }}
 {{- else if $git -}}
-{{ T "post_last_mod"}} {{ $git.AuthorDate.Format $timeFormat }} by {{ $git.AuthorName }} <a href="{{ $.Site.Params.github_repo }}/commit/{{ $git.Hash }}">({{ $git.AbbreviatedHash }})</a>.
+{{ T "post_last_mod"}} {{ $git.AuthorDate.Format $timeFormat }} by {{ $git.AuthorName }} <a class="td-lastmod-link" href="{{ $.Site.Params.github_repo }}/commit/{{ $git.Hash }}">({{ $git.AbbreviatedHash }})</a>.
 {{- end -}}
