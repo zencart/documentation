@@ -55,7 +55,7 @@ An "uninstall" SQL script should be included as well so the end user can uninsta
 
 ### Compatibility 
 
-If your plugin depends on a specific version of Zen Cart, check in the `ScriptedInstaller.php` file.  See `zc_plugins/POSM/v6.2.0/Installer/ScriptedInstaller.php` in Zen Cart 2.2.3 as an example. 
+If your plugin requires a minimum version of Zen Cart, specify it in the plugin's `manifest.php` file. See [minZcVersion](/dev/plugins/encapsulated/manifests/#minzcversion).
 
 ## Unacceptable Submissions
 - It is *not* acceptable to submit crippled modules which are only teasers for paid services. ie:  a "limited" module with a sales pitch for a "full featured" commercial add-on is not permitted.
