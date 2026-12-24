@@ -224,6 +224,9 @@ If a previous version of Zen Cart is found on your server, the installer will at
 
 Once you are satisfied that the "pre-flight-check" inspection is OK for your needs, you may click the "Continue" button at the bottom of the screen.  
 
+**Note:** Don't confuse this "System Inspection" step in upgrading with the 
+[System Inspection](/user/upgrading/system_inspection/) plugin.
+
 ### Install Screen 2: System Setup
 
 Next, you will see the System Setup screen.  
