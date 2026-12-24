@@ -33,7 +33,7 @@ Contributed Addons which are hosted in the Zen Cart Plugins Library must comply 
 
     * If you didn't open a thread ahead of time, please open one as soon as the submission has been activated.
 
-    * For a first-time submission, you won't know the plugin's Plugins Library link yet, because it isn't created until the submission is released. Please don't post any other download links in the support thread in the meantime. Submission testing sometimes turns up a flaw that nobody noticed earlier, and waiting for the Library link makes sure everyone starts with the tested version. Once the plugin is released, add its Library link to the thread.
+    * For a first-time submission, you won't know the plugin's Plugins Library link yet, because it isn't created until the submission is released. Until then, please don't post any other download links in the support thread, including links to a GitHub repository or release. A download link posted on the Zen Cart forum can look like a Zen Cart endorsement of files that may not have been fully vetted. Submission testing sometimes turns up a flaw that nobody noticed earlier, and waiting for the Library link makes sure everyone starts with the tested version. Once the plugin is released, add its Library link to the thread.
 
 ### Plugin Contents: 
 
