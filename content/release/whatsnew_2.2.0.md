@@ -85,15 +85,15 @@ For developers with language skills who would like to build a new translation, [
 
 v2.2.4 is a small release intended to fix issues which were discovered in 2.2.3.  
 The improvements in v2.2.4 include the following:
-- Installer: Fix issue in `zc_install` in 2.2.3.
+- **Installer: Fixed - The database upgrade page in `zc_install` could hang in 2.2.3.**
 - Installer: Permit `zc_install` to run under PHP 8.6. 
 - Storefront: Fix Specials link in Categories sidebox.
-- Storefront: Display default payment method in Responsive Classic template if empty.
+- Storefront: Fixed - Missing payment method title on the Responsive Classic AJAX checkout confirmation page when no payment module is used (e.g. order fully covered by a gift certificate).
 
 ## 2.2.3
 The improvements in v2.2.3 include the following.  The changes which are most notable are bolded.
 
-v2.2.3 is primarily a security and stability release.  All 2.2.x stores are encouraged to upgrade.  Upgrading from 2.2.2 to 2.2.3 is very easy; just have your agent apply the `2.2.3-from-v2.2.2.patch` file. 
+v2.2.3 is primarily a security and stability release.  All 2.2.x stores are encouraged to upgrade.  Upgrading from 2.2.2 to 2.2.3 is very easy; just have your agent apply the `2.2.3-from-v2.2.2.patch` file.  See the [installation instructions](https://www.zen-cart.com/threads/207577) for details.
 
 Cloudflare users please note: Setting [TRUSTED_PROXIES for Cloudflare](/user/security/moving_to_cloudflare/#74-zen-cart-builds-with-trusted_proxies) is discussed in the Cloudflare documentation.
 
@@ -158,7 +158,7 @@ Cloudflare users please note: Setting [TRUSTED_PROXIES for Cloudflare](/user/sec
 - Storefront: A nonexistent `products_id` on a product info page now returns a 404 directly instead of redirecting to itself.
 - Storefront: The "Sort by" dropdown on the product listing page may now be suppressed using `$show_sort_by_on_product_listing` in `site_specific_overrides.php`.
 - Storefront: Fixed - Broken mobile menu in `responsive_classic`.
-- Storefront: Fixed - Featured Categories error when there are none to display.
+- Storefront: Fixed - Featured Categories page did not display any featured categories.
 - Storefront: Fixed - "Call for price" products were still showing a price.
 - Storefront: Fixed - "Buy Now" returned a 406 error when `HTTP_HOST` included a port.
 - Storefront: Fixed - Search on prices when prices are displayed with tax.
