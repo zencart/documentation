@@ -189,6 +189,15 @@ Using the list of files you made earlier, go through each "changed" file, and re
 **Also make detailed notes of these steps you take so you can re-do them on your live store when it comes time to do the real upgrade with real data.**
 Also read the plugin's upgrade documentation to note whether it says that some "old" files (from older versions of the plugin) are no longer needed. Be sure that you don't accidentally copy those old files from the old `old_store` dir into the `new_store`! You will want to be sure to make note of these specific files so that you can double-check the live server later after the upgrade is done to make sure you delete the necessary files there too.
 
+- Rebuild your `robots.txt`. This file is **not** part of the Zen Cart fileset, so it will not show up in your file comparisons and nothing in the upgrade will create or update it. What Zen Cart ships is `robots_example.txt`, which does nothing until you make a `robots.txt` from it.
+
+  - Download the `robots.txt` from your live site's webroot (if there is one) and compare it with the `robots_example.txt` in `new_store`. The example changes between releases; the v2.2.3 version is a complete rewrite that adds rules for AI crawlers and for duplicate listing URLs.
+  - Start from the new example and carry over anything of your own that still applies, such as your `Sitemap:` line.
+  - Drop old rules that do harm: any line naming your admin folder or another private folder, any `Disallow` for your images, CSS or JavaScript, and `Disallow: /*page=`, which blocks every page of a Zen Cart store.
+  - If your live site has no `robots.txt` at all, now is the time to create one.
+
+  See [robots.txt](/user/search/robots_txt/) for the details, including what to change if your store is in a subfolder. Keep the finished file with your upgrade notes; you will upload it when you go live.
+
 - For any plugins/addons you are no longer using, do any uninstall instructions associated with them, including removing their files and removing any database components. If some of this can be done to your "live" site before actually going "live" then sometimes this makes the go-live step simpler.
 
 
@@ -227,6 +236,8 @@ Edit these two files and set all the parameters, using your existing live store 
 Upload the files from your modified `new_store` directory on your PC (created in step 2) into a temporary directory on your server, perhaps also called `new_store`.
 
 Note that if you are installing an upgraded version of your cart that uses a different version of PHP than your live site, see [Multiple PHP Versions](/user/upgrading/multiple_php_versions/) for instructions, since the procedure is a little different. 
+
+> Note: a `robots.txt` placed inside `new_store` does nothing. Crawlers only read the one in your webroot, so it will not keep your test store out of search engines, and neither will adding `Disallow: /new_store/` to your live `robots.txt` (that only advertises the folder). Password protect the test folder instead; see [Ensuring your test site doesn't get out to the world](/user/running/local_testing/#ensuring-your-test-site-doesnt-get-out-to-the-world).
 
 ## Run zc_install to upgrade the temporary database
 
@@ -316,12 +327,15 @@ To go live, do the following:
 - Visit Admin > Modules > Plugin Manager to see if any plugins need to be updated.  (In Zen Cart 2.2.3 and above, a message is shown at the top of the screen; for prior versions, click on each enabled plugin.)
 - [Update your PHP version](/user/upgrading/php_version/) if appropriate. 
 
+- Upload the `robots.txt` you prepared in step 2 to your **webroot**, replacing the old one. If your store folder *is* your webroot, the old `robots.txt` went away with the old files when you swapped folders, and your live site has none until you upload this one. If your store's folder name or domain changed as part of going live, correct the `/index.php` rules and the `Sitemap:` line first. Never carry over a "block everything" file (`Disallow: /` under `User-agent: *`) from a test site.
+
 ### Verify
 
 
 - Create a test order, take it all the way through to checkout success, then view the order in your admin.  Make sure everything is working as expected.  It's a good practice to test each of your payment modules by running a test order.
 - Test the store to be sure that things are operating as desired. 
 - See the checklist above. Test those things, and everything else you can think of.
+- Open `https://YOURSITE.com/robots.txt` in your browser and confirm it shows the new file. See [Checking your robots.txt](/user/search/robots_txt/#checking-your-robotstxt).
 - **Turn off** `Down For Maintenance` so customers can shop
 
 If you have small problems to repair, turn "Down for maintenance" on and off again as necessary.
