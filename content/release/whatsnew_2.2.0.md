@@ -115,6 +115,7 @@ Cloudflare users please note: Setting [TRUSTED_PROXIES for Cloudflare](/user/sec
 - Admin: Improved handling of module setting values, copied product attributes and product notification selections.
 - Admin: Gift voucher mail and send pages repeat their checks when processing.
 - Admin: Plugin Manager hardened against tampered requests.
+- Admin: The Plugin Manager update check compares version numbers numerically, so `v1.0.1` and `1.0.1` are treated as the same version.
 - Admin: Improved redaction of sensitive values in the admin activity log and configuration export.
 - Admin: Fixed - Display of the PayPal IPN transactions table.
 - **Core: PHP 8.6 compatibility: the database session handler has been updated, `session.use_strict_mode` is enabled by default, and return values have been removed from class and module constructors.**
@@ -130,6 +131,9 @@ Cloudflare users please note: Setting [TRUSTED_PROXIES for Cloudflare](/user/sec
 - Core: Ajax calls may now pass the security token in an `X-CSRF-Token` request header.
 - Core: X-Content-Type-Options: nosniff header added to the `responsive_classic` and `template_default` versions of `html_header.php`.
 - Core: Page names are escaped when building links.
+- Core: Requests with malformed URLs, which send catalog parameters to pages that don't use them, are rejected early.
+- Core: Long query strings are allowed on checkout pages, for payment modules which need them.
+- Core: A warning is logged when a language file starts with a byte-order mark (BOM).
 - Core: Improved handling of downloadable and customer-uploaded files.  Downloads are only available for orders whose status is within the Downloads Controller range.
 - Core: Fixed - Settings override handling, and boolean/scalar values in saved template settings.
 - Core: Fixed - Variable name conflict in `application_top.php`.

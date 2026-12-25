@@ -17,6 +17,8 @@ About PHP versions
 
 Zen Cart v2.3.x is designed for PHP 8.2 to 8.6, with MySQL 5.7.8+ (or MariaDB 10.2.7+) and Apache 2.2/2.4.
 
+Zen Cart v3.0.0 will require PHP 8.3 or higher, so stores running PHP 8.2 should plan to upgrade PHP before moving to v3.0.0. See the [server requirements](/user/first_steps/server_requirements/) for details.
+
 Upgrade Instructions
 ====================
 
@@ -42,7 +44,7 @@ Always review the [Release Specific Upgrade Considerations](https://docs.zen-car
 CHANGELOG - List of Changed Files
 =================================
 
-For a list of files that have been changed since v2.2.2, see the [changed_files-v2.3.x](/release/changed_files-v2-3-0/) document.
+For a list of files that have been changed since v2.2.3, see the [changed_files-v2.3.x](/release/changed_files-v2-3-0/) document.
 
 Upgrading to a Responsive Template
 ==================================
@@ -92,32 +94,25 @@ If you are a language file developer trying to figure out what changes need to b
 **Please note: many fixes which were initially targeted for 2.3.0 were backported to 2.2.3.  If you are upgrading from 2.2.2 or lower, please see the [2.2.3 what's new file](/release/whatsnew_2.2.0#223).**
 
 - Admin - Fixed Copy Product error caused by a call to `zen_config()`, which does not exist in 2.3 (#7910)
-- Admin - Expandable textarea in define-pages editor
-- Admin - Template version now shown in template pulldown
-- Admin - Config settings with >2 options now use a dropdown
-- Admin - Show language icon toggle when 2 languages are active
-- Admin - Restore product-views reset in Store Manager
 - Admin - Configuration settings whose value is whitespace-only are no longer re-saved on every submit; the form's hidden `original` field now matches its input exactly (#7956)
 - Admin - Plugin Manager shows an "upgrade available" icon when a newer version of an installed plugin exists (#7908)
-- Admin - Plugin Manager update check compares versions numerically, so `v1.0.1` and `1.0.1` are treated as the same version (#7996)
 - Admin - Retired payment/shipping/order total modules are shown with a gray icon in the Modules list (#8055)
 - Admin - New observers allow plugins to add columns to the admin order listing (#8046)
 - Admin - Order details page warns when an order's status disagrees with its most recent status history entry (or has no history at all); status history is now ordered reliably when entries share a timestamp (#8070)
 - Admin - Customer lifetime value and last-order total are now correct on multi-currency stores (#7947)
-- Core - Email logo alt text and title text are now separate fields
-- Core - Correct fallback in loadExtraLanguageFile
-- Core - Language files are checked for a byte-order mark (BOM) before loading, and stray output is trapped in Ajax responses (#7925)
+- Admin - Store Manager has a new Clear Sidebox Caches option for the categories and manufacturers sideboxes (#8013)
+- Core - Stray output, such as error messages, is trapped so that it no longer corrupts Ajax responses (#7925)
+- Core - `zen_db_perform()` now writes PHP null values as `NULL`
 - Core - `dbRepositories` classes hardened: database updates are only allowed from the admin, and field lengths are verified to prevent "data too long" MySQL errors (#8042)
 - Core - Fixed PHP error in PayPal admin notification when `ebay_address_id` is missing (#8054)
-- Security - Requests with malformed URLs that mix GET parameters with pages that don't use them are rejected early (#7932)
+- Core - PayPal IPN handler copes better with unrelated or incomplete notices (#7918)
 - Security - Create-account field lengths are now validated server-side, preventing accounts being created without an address when over-long values are posted (#7991)
-- Search - Allow legitimate long query strings
 - Search - Fixed MySQL error when sorting search results by date added (or by model when the model column is not displayed) (#7959)
-- Storefront - Fixed Contact Us page showing `main_page` in the Full Name field
-- Storefront - State field fixes (required/alignment/JS) affecting checkout
 - Storefront - Fixed "Undefined array key suburb" warning on create account (#8048)
 - Storefront - Malformed category and product `cPath` values are permanently redirected to the correct path (#7943)
 - Storefront - Categories and manufacturers sideboxes run far fewer database queries (#8013)
+- Storefront - Default payment title added to the `responsive_classic` Ajax checkout confirmation, so the heading is no longer empty when a gift certificate or coupon covers the order (#8216)
+- Storefront - Gift certificate send page handles customers who have no gift certificate balance (#8239)
 
 ---
 
