@@ -68,5 +68,19 @@ If you need to include a language file directly, see the code example in the [Up
 ## Tips on the Process 
 See [What to Translate](/dev/languages/what_to_translate/) for a sample workflow. 
 
+## Keeping a Language Pack Up to Date
+
+Since Zen Cart v2.3.0, the Zen Cart team adds the `Language file change` label on GitHub to pull requests that change a language file in the core code.  To find out what may need updating in your language pack, search for merged pull requests with this label, using `base:` to select the branch for the release you are working on.  For example, this search finds the changes made on the 2.3 branch:
+
+```
+is:pr is:merged base:2.3 label:"Language file change"
+```
+
+[Run this search on GitHub](https://github.com/zencart/zencart/pulls?q=is%3Apr+is%3Amerged+base%3A2.3+label%3A%22Language+file+change%22).
+
+To see changes for the next major release, which is developed on the `master` branch, use `base:master` instead.
+
+The label is applied by hand, so a pull request may occasionally be missed, and it was not used for releases before v2.3.0.  Before publishing an update, compare your files with the `english` files in the release itself.
+
 
 {{% language_help_links %}}
