@@ -32,6 +32,28 @@ Be sure your copy of the Github repo is up to date, and be sure you're on the ri
 
 Create a new branch specifically for the version file changes. 
 
+## Check Github Labels for Backports 
+
+If you are doing multi-branch development (as was the case with 2.3 and master), and you're building 2.3, there may be PRs that were merged in master that are marked for backport.  Just search for the label "Backport" and take care of the merges before you move forward. 
+
+Once you have performed the backport, remove the label from the PR so you don't have to look at it again.
+
+## Check Github Labels for Language File Changes
+
+Pull requests which change language files should have the `Language file change` label, because [language pack authors](/dev/languages/creating_a_language_pack/#keeping-a-language-pack-up-to-date) and the What's New document for the release rely on it.  Do this check before the release, so the list is complete on release day.  Claude can help: 
+
+- Search github.com for the unlabelled pull requests which were merged to the branch you are releasing.  For example, for the 2.3.0 release, which is built from the `2.3` branch: 
+
+```
+is:pr is:merged base:2.3 -label:"Language file change"
+```
+
+- For a patch release, limit the search to pull requests merged since the last release on that branch by adding `merged:>YYYY-MM-DD`, using the date shown on the [releases page](https://github.com/zencart/zencart/releases).
+
+- Ask Claude: 'Do any of the PRs in this list (paste in the search) change language files?'
+
+- Add the label to the PRs which are reported back (or ask Claude to do so). 
+
 ## Update the versioning files: 
 
 NOTE: If you are setting up a pre-release, please see [Pre-Release Notes](/dev/release/pre_release_notes/).

@@ -51,6 +51,9 @@ The current labels are :-
     4. Duplicate (Should reference the duplicate issue)
     5. On Hold 
     6. Won't Fix
+4. Developer Impact 
+    1. Language file change 
+    2. Backport
 
 # Security Issues 
 
