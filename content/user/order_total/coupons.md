@@ -38,7 +38,7 @@ If you want to set up restrictions so the coupon applies to only to certain prod
 
 ## Coupon Restrictions
 
-To set coupon restrictions, click [Admin > Discounts > Coupon Restrictions](/user/admin_pages/discounts/coupon_restrictions/).  
+To set coupon restrictions, go to [Admin > Discounts > Coupon Admin](/user/admin_pages/discounts/coupon_admin/), select the coupon and click _Restrict_. See [Coupon Restrictions](/user/admin_pages/discounts/coupon_restrictions/).  
 
 Coupon Restrictions are designed to limit Discount Coupons to Categories or Products.  
 
