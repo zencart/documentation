@@ -20,6 +20,13 @@ I'm Scared! This is my first time!
 ----------------------------------
 That's completely understandable. We all started with a sense of excitement and fear all at once. Excitement to be a contributor, and fear that my contribution might be wrong or break something or be rejected. Those are normal feelings but not to worry, all suggestions  get vetted first. 
 
+First things first
+------------------
+- Sometimes behavior that seems like a bug is actually intended.  It could be the documentation needs to be updated to better explain the behavior.  If you're really not sure, a forum post can be a good place to start. 
+- Sure it's a bug?  Open a [Github Issue](/dev/contributing/issues/) to start with, you can get some feedback.  For example, it could be that this issue is fixed in a (possibly not-yet-released) version of Zen Cart that's newer than what you are running.  People might point you to a PR that fixes the issue if one exists.  
+- Try to explain the issue in as much detail as you can. **X is broken** is not enough information.  The situation becomes much more clear if you explain the gap between your expectation and the results you go.  For example, "When I do *this series of steps*, I get *result A*, but I think I should get *result B.*"
+- Is your idea a brand new feature for Zen Cart?  That's great, but you might be encouraged to do it as a [plugin](/user/plugins/about_plugins/) rather than changing the core code.  There's a reason for this: adding new functionality as an optional plugin rather than incorporating it for all users reduces the support load on the core team.  See [why plugins?](/user/plugins/why_plugins) for more details.  **Please don't start with a PR!**  Instead, open a [Github Discussion](https://github.com/zencart/zencart/discussions) on your idea and see where it goes.
+- Reviewing [closed merged PRs](https://github.com/zencart/zencart/pulls?q=is%3Apr+state%3Aclosed+is%3Amerged) can be informative.
 
 Where do I start?
 -----------------
