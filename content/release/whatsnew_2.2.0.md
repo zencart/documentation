@@ -85,8 +85,11 @@ For developers with language skills who would like to build a new translation, [
 
 v2.2.4 is a small release intended to fix issues which were discovered in 2.2.3.  
 The improvements in v2.2.4 include the following:
+- Admin: Fixed - Missing links and PHP deprecation notices on the `stats_customers` and `stats_customers_referrals` pages for superusers.
+- Admin: Fixed - PHP warnings on the coupon redemption reports when a customer who redeemed a coupon no longer exists.
 - **Installer: Fixed - The database upgrade page in `zc_install` could hang in 2.2.3.**
 - Installer: Permit `zc_install` to run under PHP 8.6. 
+- Installer: Fixed - `REPLACE INTO` statements in upgrade scripts failed with a "table does not exist" error when the store uses a database table prefix.
 - Storefront: Fix Specials link in Categories sidebox.
 - Storefront: Fixed - Missing payment method title on the Responsive Classic AJAX checkout confirmation page when no payment module is used (e.g. order fully covered by a gift certificate).
 
