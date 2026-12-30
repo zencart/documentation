@@ -96,7 +96,11 @@ The improvements in v2.2.4 include the following:
 ## 2.2.3
 The improvements in v2.2.3 include the following.  The changes which are most notable are bolded.
 
-v2.2.3 is primarily a security and stability release.  All 2.2.x stores are encouraged to upgrade.  Upgrading from 2.2.2 to 2.2.3 is very easy; just have your agent apply the `2.2.3-from-v2.2.2.patch` file.  See the [installation instructions](https://www.zen-cart.com/threads/207577) for details.
+**v2.2.3 contains important security fixes.  All stores should upgrade as soon as possible.**
+
+Stores on 2.1.0 or 2.0.x that cannot move to 2.2.3 should install [2.1.1](https://github.com/zencart/zencart/releases/tag/v2.1.1) or [2.0.2](https://github.com/zencart/zencart/releases/tag/v2.0.2).  Delete the `zc_install` folder after installing or upgrading.
+
+Upgrading from 2.2.2 to 2.2.3 is very easy; just have your agent apply the `2.2.3-from-2.2.2.patch` file.  See the [installation instructions](https://www.zen-cart.com/threads/207577) for details.
 
 Cloudflare users please note: Setting [TRUSTED_PROXIES for Cloudflare](/user/security/moving_to_cloudflare/#74-zen-cart-builds-with-trusted_proxies) is discussed in the Cloudflare documentation.
 
