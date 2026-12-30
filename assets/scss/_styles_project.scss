@@ -17,11 +17,26 @@ pre > code {
   text-underline-offset: 0.12em;
 }
 
-/* Dark-mode link and body text cannot be distinguished by contrast alone. */
-[data-bs-theme="dark"] .td-content a:not(.btn):not(.nav-link):not(.td-heading-self-link) {
+/*
+ Links that contrast alone cannot distinguish from the surrounding text: links in dark mode,
+ links in the muted text of a blockquote, and the link on the 404 page.
+*/
+[data-bs-theme="dark"] .td-content a:not(.btn):not(.nav-link):not(.td-heading-self-link),
+.td-content blockquote a:not(.btn),
+.not-found a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.12em;
+}
+
+/* The default link color is too light on the tinted sidebar of the release pages. */
+:root:not([data-bs-theme="dark"]) .td-sidebar a:not(.td-sidebar-link) {
+  color: #0a58ca;
+}
+
+/* The default DocSearch placeholder and key hints are too light on the search button. */
+.DocSearch-Button {
+  --docsearch-muted-color: #5a6270;
 }
 
 /* Match the production background for inline code in light mode. */
@@ -327,28 +342,28 @@ a .col-lg-4 {
 .cellA1, .cellA2 {
   width:49.6%;
   margin:0;
-  background-color:#5c9bcf;
+  background-color:#2f6fa5;
   border-radius:0.5rem;
-  border: #5c9bcf solid 4px; 
+  border: #2f6fa5 solid 4px; 
   transition: border 0.5s 0s ease;
 }
 
 .cellA1:hover, .cellA1:focus, .cellB1:hover, .cellB1:focus, .cellD1:hover, .cellD1:focus, .cellD2:hover, .cellD2:focus, .cellE1:hover, .cellE1:focus, .cellE2:hover, .cellE2:focus, .cellF1:hover, .cellF1:focus, .cellG1:hover, .cellG1:focus {
-  background-color:#367EBA;
+  background-color:#285f8e;
   border: #4f4e5b solid 4px;
 }
 
 .cellA2:hover, .cellA2:focus {
   border: #4f4e5b solid 4px; 
-  background-color:#B4661D;
+  background-color:#9a5516;
 }
 
 .cellD1, .cellD2, .cellE1, .cellE2, .cellF1, .cellG1 {
   width:49.6%;
   margin:0;
-  background-color:#5c9bcf;
+  background-color:#2f6fa5;
   border-radius:0.5rem;
-  border: #5c9bcf solid 4px; 
+  border: #2f6fa5 solid 4px; 
   transition: border 0.5s 0s ease;
 }
 
@@ -371,8 +386,8 @@ a .col-lg-4 {
 .cellB1 {
 width:99.8%;
 margin:0;
-background-color:#5c9bcf;
-border: #5c9bcf solid 4px; 
+background-color:#2f6fa5;
+border: #2f6fa5 solid 4px; 
 transition: border 0.5s 0s ease;
 }
 
