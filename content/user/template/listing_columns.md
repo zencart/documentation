@@ -43,6 +43,6 @@ And finally, here's what the same page looks like when the window is narrowed to
 
 Developer Tips: 
 - the number of columns shown at each window size may be adjusted customizing the `$grid_classes_matrix` data structure.  Instructions for doing so are provided in `includes/modules/bootstrap/product_listing.php`.
-- If you are switching back and forth between templates, and want to use rows mode in one and fluid mode in another, consider using the [template_init](/user/template/template_switching/) feature.
+- If you are switching back and forth between templates, and want to use rows mode in one and fluid mode in another, consider using [template-specific configuration settings](/user/template/template_specific_settings/).
 
 
