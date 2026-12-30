@@ -19,6 +19,52 @@ It also allows template authors to distribute configuration settings with their 
 
 Starting in Zen Cart 2.1.0, the template settings file may be viewed from your admin page.
 
+## EXAMPLE
+
+Let's start with an example right away:
+
+```php
+/**
+ * Example: includes/templates/YOURTEMPLATE/template_settings.php
+ *
+ * These values apply only while this template is active (selected by a customer or override via &t=YOURTEMPLATE).
+ * These settings write nothing to the database, and leave Admin > Configuration settings untouched.
+ *
+ * Use quoted strings, not integers or booleans, unless types are declared specifically. See docs page for advanced use.
+ */
+$tpl_settings['TEMPLATE_NAME'] = 'My Customized Template';
+
+// Hide the right column.
+$tpl_settings['COLUMN_RIGHT_STATUS'] = '0';
+
+// Widen the left column. COLUMN_WIDTH_LEFT sizes the column; BOX_WIDTH_LEFT sizes the
+// sideboxes inside it. Set both, or the sideboxes stay at the default width.
+$tpl_settings['COLUMN_WIDTH_LEFT'] = '200px';
+$tpl_settings['BOX_WIDTH_LEFT'] = '200px';
+
+// Turn off the horizontal category tabs.
+$tpl_settings['CATEGORIES_TABS_STATUS'] = '0';
+
+// Use CSS buttons. Valid values are 'Yes', 'No' and 'Found'.
+$tpl_settings['IMAGE_USE_CSS_BUTTONS'] = 'Yes';
+
+
+/** Other template-specific variables can be declared here */
+
+$grid_product_cards_classes = 'row row-clmns-3';
+$grid_product_classes_matrix = [
+    // for responsive_classic the array index here is in 'pixels', because $center_column_width is in pixels. See tpl_main_page.php
+    '480' => 'row row-clms-1 row-clms-sm-2 row-clms-md-3 row-clms-lg-4 row-clms-xl-6',
+];
+
+$grid_category_cards_classes = 'row row-clms-3';
+$grid_category_classes_matrix = [
+    '480' => 'row row-clms-1 row-clms-sm-2 row-clms-md-3 row-clms-lg-4 row-clms-xl-6',
+];
+
+```
+
+
 ## Requirements
 
 There are two requirements, using Zen Cart v2.0.0 or newer:
@@ -140,7 +186,7 @@ But if you want to also specify how to cast those values into a certain PHP type
 
 Example:
 
-```
+```php
 $tpl_settings['GET_VALUE_OF_TWO'] = '2';
 // $tplSetting->GET_VALUE_OF_TWO will return the string '2'.
 
