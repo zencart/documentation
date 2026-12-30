@@ -38,5 +38,5 @@ The default number of categories per row shown on a mobile device is 1, but I in
 
 Developer Tips: 
 - the number of columns shown at each window size may be adjusted customizing the `$grid_category_classes_matrix` data structure.  Instructions for doing so are provided in `includes/modules/bootstrap/category_row.php`.
-- If you are switching back and forth between templates, and want to use rows mode in one and fluid mode in another, consider using the [template_init](/user/template/template_switching/) feature.
+- If you are switching back and forth between templates, and want to use rows mode in one and fluid mode in another, consider using [template-specific configuration settings](/user/template/template_specific_settings/).
 - Bootstrap template users may find the [Bootstrap wiki article](https://github.com/lat9/ZCA-Bootstrap-Template/wiki/Frequently-Asked-Questions#configuration--maximum-values--categories-to-list-per-row-display-anomalies) on this topic helpful.

@@ -21,6 +21,8 @@ Starting in Zen Cart 2.1.0, the template settings file may be viewed from your a
 
 ## EXAMPLE
 
+> **Zen Cart v2.x:** An override only works where the code reads the setting using `$tplSetting`. Much of the unmodified v2.x code reads the constants directly, so some of the overrides below, including `COLUMN_RIGHT_STATUS`, `COLUMN_WIDTH_LEFT` and `IMAGE_USE_CSS_BUTTONS`, have no effect until you change that code. See [Requirements](#requirements). Since Zen Cart v3.0.0, the core code and the Responsive Classic template read these three settings using `$tplSetting`.
+
 Let's start with an example right away:
 
 ```php
