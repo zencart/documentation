@@ -11,7 +11,7 @@ without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
 and is redistributable under Version 2 of the GNU General Public License.
 <br><br>
 
-<img src="/release/osi-certified-120x100.png" style="float: left; margin-right: 10px; margin-top: -10px;">  
+<img src="/release/osi-certified-120x100.png" alt="OSI Certified" style="float: left; margin-right: 10px; margin-top: -10px;">  
 <span>
 This software is OSI Certified Open Source Software.  <br>
 OSI Certified is a certification mark of the Open Source Initiative.
