@@ -87,6 +87,9 @@ v2.2.4 is a small release intended to fix issues which were discovered in 2.2.3.
 The improvements in v2.2.4 include the following:
 - Admin: Fixed - Missing links and PHP deprecation notices on the `stats_customers` and `stats_customers_referrals` pages for superusers.
 - Admin: Fixed - PHP warnings on the coupon redemption reports when a customer who redeemed a coupon no longer exists.
+- Admin: Fixed - Copy product caused whitescreen. 
+- Core: Fixed - "Undefined property" warning during Ajax checkout when a payment module does not declare `collectsCardDataOnsite`.
+- Core: PHPMailer updated to 7.5.3.
 - **Installer: Fixed - The database upgrade page in `zc_install` could hang in 2.2.3.**
 - Installer: Permit `zc_install` to run under PHP 8.6. 
 - Installer: Fixed - `REPLACE INTO` statements in upgrade scripts failed with a "table does not exist" error when the store uses a database table prefix.
@@ -97,6 +100,11 @@ The improvements in v2.2.4 include the following:
 The improvements in v2.2.3 include the following.  The changes which are most notable are bolded.
 
 **v2.2.3 contains important security fixes.  All stores should upgrade as soon as possible.**
+
+The fixes include two publicly documented SQL injection vulnerabilities.  Public exploits have been reported for both:
+
+- [CVE-2026-108826](https://www.cve.org/CVERecord?id=CVE-2026-108826): PayPal IPN handling.  No login is required.
+- [CVE-2026-108829](https://www.cve.org/CVERecord?id=CVE-2026-108829): the admin Modules pages.  An admin login is required.
 
 Stores on 2.1.0 or 2.0.x that cannot move to 2.2.3 should install [2.1.1](https://github.com/zencart/zencart/releases/tag/v2.1.1) or [2.0.2](https://github.com/zencart/zencart/releases/tag/v2.0.2).  Delete the `zc_install` folder after installing or upgrading.
 
