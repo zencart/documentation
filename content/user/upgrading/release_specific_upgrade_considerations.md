@@ -38,6 +38,8 @@ This document lists things you may wish to take into account as you upgrade.  Th
 - In PHP 8.6, `session.use_strict_mode` is enabled by default, and this setting is used in Zen Cart 2.2.3.  The impact is that PHP will enforce a check to see if the requested session id exists. 
 - Shopping carts are now limited to 50 file uploads and 200 distinct line items.
 - The `robots_example.txt` file has been significantly updated, but note that creating a `robots.txt` file for your site is a storeowner responsibility.   
+- Developers working with 2.2.3 and above: be sure your Ajax functions declare `ALLOWED_METHODS` where appropriate.  For usage examples, see `zc_plugins/POSM/` at the most current version, and look at `catalog/includes/classes/ajax/zcAjaxProductsOptionsStockAdmin.php` and `catalog/includes/classes/ajax/zcAjaxOptionsStockDependencies.php`.
+- A new function `zen_page_uses_catalog_breadcrumb_lookups` has been added.  See `includes/functions_lookups.php`. 
 
 ### Zen Cart 2.2.0
 
