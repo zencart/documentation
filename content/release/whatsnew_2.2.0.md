@@ -106,9 +106,11 @@ The fixes include two publicly documented SQL injection vulnerabilities.  Public
 - [CVE-2026-108826](https://www.cve.org/CVERecord?id=CVE-2026-108826): PayPal IPN handling.  No login is required.
 - [CVE-2026-108829](https://www.cve.org/CVERecord?id=CVE-2026-108829): the admin Modules pages.  An admin login is required.
 
-Stores on 2.1.0 or 2.0.x that cannot move to 2.2.3 should install [2.1.1](https://github.com/zencart/zencart/releases/tag/v2.1.1) or [2.0.2](https://github.com/zencart/zencart/releases/tag/v2.0.2).  Delete the `zc_install` folder after installing or upgrading.
-
 Upgrading from 2.2.2 to 2.2.3 is very easy; just have your agent apply the `2.2.3-from-2.2.2.patch` file.  See the [installation instructions](https://www.zen-cart.com/threads/207577) for details.
+
+Stores on 2.1.0 or 2.0.x that cannot move to 2.2.3 should install [2.1.1](https://github.com/zencart/zencart/releases/tag/v2.1.1) or [2.0.2](https://github.com/zencart/zencart/releases/tag/v2.0.2).  Have your agent apply the release-appropriate patch file. See the [installation instructions](https://www.zen-cart.com/threads/207577) for details. 
+
+Delete the `zc_install` folder after installing or upgrading.
 
 Cloudflare users please note: Setting [TRUSTED_PROXIES for Cloudflare](/user/security/moving_to_cloudflare/#74-zen-cart-builds-with-trusted_proxies) is discussed in the Cloudflare documentation.
 

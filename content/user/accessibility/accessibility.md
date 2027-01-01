@@ -114,10 +114,6 @@ The following free tools are valuable in assessing the accessibility of a websit
 * [Lighthouse](/user/accessibility/tools/lighthouse/)
 * [WAVE from WebAIM](/user/accessibility/tools/wave/)
 
-### Accessibility Widgets 
-
-[Accessibility Widgets](/user/accessibility/tools/widgets/), like the one on this site in the lower right corner, are a popular aid to accessibility.  If you'd like to get a widget for your site, you may purchase one from a [Zen Cart Certified hosting partner](https://ada4zencart.com/index.php?main_page=index&referrer=C4ADA_11659651175).
-
 ### Other Useful Tools
 
 Yes, there are several other free tools that can be included in the list to help you meet accessibility standards and ensure your websites are more inclusive. Here are a few notable ones:

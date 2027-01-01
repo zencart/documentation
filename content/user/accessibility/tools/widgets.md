@@ -41,10 +41,6 @@ Both widgets are AI-driven web accessibility solutions that aim to make websites
 
 There is also a school of thought that these tools (that are sometimes called overlays) are directionally wrong, and that efforts should be instead focused on resolving the shortcomings of the underlying code.  See [Overlay Fact Sheet](https://overlayfactsheet.com/) for a summary of this argument.
 
-## Getting a Widget for Your Site
-
-If you'd like to get a widget like this for your website, you may purchase one from a [Zen Cart Certified hosting partner](https://ada4zencart.com/index.php?main_page=index&referrer=C4ADA_11659651175). 
-
 ## Conclusion
 
 These widgets are not a "Magic Wand". They can be a helpful step toward making a website more accessible, especially for smaller businesses with limited resources. However, it's important to recognize that such tools have limitations and may not fully address the diverse needs of users with disabilities. To achieve true and comprehensive accessibility, you should consider combining automated solutions with manual accessibility audits and updates. Collaborating with accessibility experts and implementing a more holistic approach will result in a website that is genuinely inclusive and welcoming to all users, regardless of their abilities or disabilities.
